@@ -9,6 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="東京手帳">
     <meta name="mobile-web-app-capable" content="yes">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="">
     <title>日本東京五日遊 🗼 藍橘手繪旅遊手帳</title>
 
     <!-- Tailwind CSS -->
@@ -55,8 +56,8 @@
             background-color: var(--bg-paper);
             color: var(--ink-navy);
             font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 15.5px;
-            line-height: 1.54;
+            font-size: 12.75px;
+            line-height: 1.48;
             background-image:
                 linear-gradient(to right, rgba(29, 78, 216, 0.05) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(249, 115, 22, 0.05) 1px, transparent 1px);
@@ -77,13 +78,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Patrick Hand', 'Zen Maru Gothic', monospace;
             font-size: 1.12rem;
             font-weight: 900;
-            line-height: 1.15;
+            line-height: 1.12;
             letter-spacing: 0.02em;
             font-variant-numeric: tabular-nums;
-            padding: 3px 9px;
+            padding: 2px 8px;
             border-radius: 8px;
             border: 2px solid var(--ink-navy);
             box-shadow: 1.5px 1.5px 0px var(--ink-navy);
@@ -129,9 +130,9 @@
             cursor: pointer;
             user-select: none;
             max-width: 100%;
-            min-height: 40px;
-            font-size: 0.9rem;
-            line-height: 1.3;
+            min-height: 36px;
+            font-size: 0.78rem;
+            line-height: 1.25;
         }
 
         .sketch-btn:active {
@@ -143,11 +144,11 @@
             background-color: #FFFFFF;
             border: 1.8px solid var(--ink-navy);
             border-radius: 9px;
-            padding: 8px 10px;
+            padding: 6px 9px;
             color: var(--ink-navy);
-            font-size: 0.96rem;
-            line-height: 1.42;
-            min-height: 42px;
+            font-size: 0.82rem;
+            line-height: 1.38;
+            min-height: 36px;
             width: 100%;
             max-width: 100%;
             outline: none;
@@ -249,8 +250,8 @@
             border: 2.5px solid var(--ink-navy);
             border-radius: 16px;
             box-shadow: 4px 4px 0px var(--ink-navy);
-            padding: 16px;
-            font-size: 1rem;
+            padding: 14px;
+            font-size: 0.84rem;
         }
 
         .compact-note-clamp {
@@ -312,13 +313,13 @@
                         <path d="M6 53C14 48 22 57 32 52C42 47 50 56 58 51" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
                     </svg>
                     <div class="min-w-0 flex-1">
-                        <h1 id="header-trip-title" class="text-[1.06rem] font-black tracking-tight text-[#0F172A] leading-snug truncate">日本東京五日遊 🗼</h1>
-                        <p id="header-trip-dates" class="text-[0.88rem] font-bold text-[#EA580C] font-hand leading-snug truncate">03/19 (五) - 03/23 (二)</p>
+                        <h1 id="header-trip-title" class="text-[0.92rem] font-black tracking-tight text-[#0F172A] leading-snug truncate">日本東京五日遊 🗼</h1>
+                        <p id="header-trip-dates" class="text-[0.76rem] font-bold text-[#EA580C] font-hand leading-snug truncate">03/19 (五) - 03/23 (二)</p>
                     </div>
                 </div>
 
                 <!-- 備份與同步中心按鈕 -->
-                <button type="button" onclick="openBackupModal()" class="sketch-btn bg-[#FFEDD5] px-2.5 py-1 flex items-center gap-1.5 text-[0.82rem] font-black shrink-0 text-[#0F172A]">
+                <button type="button" onclick="openBackupModal()" class="sketch-btn bg-[#FFEDD5] px-2 py-1 flex items-center gap-1.5 text-[0.72rem] font-black shrink-0 text-[#0F172A]">
                     <span id="header-persist-dot" class="w-2.5 h-2.5 rounded-full bg-[#1D4ED8] border border-[#0F172A]"></span>
                     <span id="header-persist-label">雙引擎存檔</span>
                 </button>
@@ -338,17 +339,17 @@
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2 py-0.5 text-[0.78rem] font-black">TOKYO JOURNAL</span>
-                                <span id="day-item-count-badge" class="bg-[#FFEDD5] text-[#EA580C] border border-[#0F172A] rounded-full px-2 py-0.5 text-[0.8rem] font-black">0 站</span>
+                                <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2 py-0.5 text-[0.68rem] font-black">TOKYO JOURNAL</span>
+                                <span id="day-item-count-badge" class="bg-[#FFEDD5] text-[#EA580C] border border-[#0F172A] rounded-full px-2 py-0.5 text-[0.68rem] font-black">0 站</span>
                             </div>
-                            <div id="banner-title-display" onclick="openBannerTitleModal()" class="mt-1 text-[1.24rem] font-black text-[#0F172A] leading-snug cursor-pointer">
+                            <div id="banner-title-display" onclick="openBannerTitleModal()" class="mt-1 text-[1.02rem] font-black text-[#0F172A] leading-snug cursor-pointer">
                                 日本東京五日遊 🗼
                             </div>
-                            <div id="banner-subtitle-display" onclick="openBannerTitleModal()" class="text-[0.9rem] font-bold text-[#1D4ED8] leading-snug cursor-pointer mt-0.5">
+                            <div id="banner-subtitle-display" onclick="openBannerTitleModal()" class="text-[0.76rem] font-bold text-[#1D4ED8] leading-snug cursor-pointer mt-0.5">
                                 手寫稿＋五日完整行程｜銀座・富士山河口湖・新宿澀谷・上野淺草晴空塔
                             </div>
                         </div>
-                        <button type="button" onclick="openBannerTitleModal()" class="sketch-btn bg-white text-[#0F172A] px-2 py-1 text-[0.82rem] font-black shrink-0">
+                        <button type="button" onclick="openBannerTitleModal()" class="sketch-btn bg-white text-[#0F172A] px-2 py-1 text-[0.72rem] font-black shrink-0">
                             ✏️ 改標題
                         </button>
                     </div>
@@ -363,8 +364,8 @@
                 <div id="itinerary-timeline" class="space-y-2.5 relative w-full"></div>
 
                 <!-- 新增行程按鈕 -->
-                <button type="button" onclick="openItineraryModal()" class="sketch-btn w-full bg-[#F97316] text-white py-2 px-3 font-black text-[0.95rem] flex items-center justify-center gap-1.5">
-                    <span class="text-base leading-none">＋</span>
+                <button type="button" onclick="openItineraryModal()" class="sketch-btn w-full bg-[#F97316] text-white py-2 px-3 font-black text-[0.82rem] flex items-center justify-center gap-1.5">
+                    <span class="text-sm leading-none">＋</span>
                     <span>新增這天的行程景點</span>
                 </button>
 
@@ -372,7 +373,7 @@
                 <div id="hotel-card-wrapper" class="w-full">
                     <div class="sketch-box collage-frame-blue bg-[#EFF6FF] p-3 relative">
                         <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-                            <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.86rem] font-black">🏨 今晚住宿 STAY</span>
+                            <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">🏨 今晚住宿 STAY</span>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <a id="hotel-map-link" href="https://www.google.com/maps/search/?api=1&query=HOTEL+ON%5COFF+Shintomi+Tokyo" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 地圖" title="開啟 Google 地圖" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] w-8 h-8 min-w-[32px] min-h-[32px] p-0 inline-flex items-center justify-center no-underline">
                                     <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -380,7 +381,7 @@
                                         <circle cx="12" cy="10" r="2.2"/>
                                     </svg>
                                 </a>
-                                <button type="button" onclick="openHotelModal()" class="sketch-btn bg-white text-[#0F172A] px-2.5 py-1 text-[0.82rem] font-black">✏️ 編輯</button>
+                                <button type="button" onclick="openHotelModal()" class="sketch-btn bg-white text-[#0F172A] px-2.5 py-1 text-[0.72rem] font-black">✏️ 編輯</button>
                             </div>
                         </div>
                         <div id="hotel-info-content" class="space-y-1 mt-1"></div>
@@ -390,10 +391,10 @@
                 <!-- 備選店家 / 餐廳候選清單（OTHER） -->
                 <div class="sketch-box collage-frame-orange bg-[#FFF7ED] p-3 relative w-full">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.86rem] font-black">📌 備選清單 OTHER</span>
-                        <span class="text-[0.84rem] font-hand font-black text-[#EA580C]">BACKUP SPOTS</span>
+                        <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">📌 備選清單 OTHER</span>
+                        <span class="text-[0.74rem] font-hand font-black text-[#EA580C]">BACKUP SPOTS</span>
                     </div>
-                    <div id="backup-spots-content" class="space-y-2 mt-1 text-[0.92rem]"></div>
+                    <div id="backup-spots-content" class="space-y-2 mt-1 text-[0.76rem]"></div>
                 </div>
             </section>
 
@@ -408,10 +409,10 @@
                     <div class="space-y-1 min-w-0 flex-1">
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <div class="washi-tape washi-tape-blue"></div>
-                            <span class="text-[0.84rem] font-hand font-bold text-[#1D4ED8] tracking-wider uppercase">FLIGHT & SYNC</span>
+                            <span class="text-[0.72rem] font-hand font-bold text-[#1D4ED8] tracking-wider uppercase">FLIGHT & SYNC</span>
                         </div>
-                        <h2 class="text-[1.1rem] font-black text-[#0F172A] leading-snug">航班資訊、房號同步與設定</h2>
-                        <p class="text-[0.9rem] font-bold text-[#475569] leading-relaxed">JX800 / JX803 航班・匯率・旅伴・雙引擎存檔</p>
+                        <h2 class="text-[0.94rem] font-black text-[#0F172A] leading-snug">航班資訊、房號同步與設定</h2>
+                        <p class="text-[0.76rem] font-bold text-[#475569] leading-relaxed">JX800 / JX803 航班・匯率・旅伴・雙引擎存檔</p>
                     </div>
                     <div class="washi-tape washi-tape-amber shrink-0"></div>
                 </div>
@@ -419,23 +420,23 @@
                 <!-- 雙引擎存檔狀態與共享房號同步卡片 -->
                 <div class="sketch-box p-3 bg-white relative space-y-2.5">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.86rem] font-black">🔄 存檔狀態與共用房號</span>
-                        <span id="storage-engine-badge" class="text-[0.82rem] font-bold px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#0F172A]">初始化中...</span>
+                        <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">🔄 存檔狀態與共用房號</span>
+                        <span id="storage-engine-badge" class="text-[0.7rem] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#0F172A]">初始化中...</span>
                     </div>
-                    <p id="storage-health-note" class="text-[0.9rem] leading-relaxed text-[#334155] bg-[#FAF8F5] border border-dashed border-[#0F172A]/25 rounded-lg p-2.5">
+                    <p id="storage-health-note" class="text-[0.74rem] leading-relaxed text-[#334155] bg-[#FAF8F5] border border-dashed border-[#0F172A]/25 rounded-lg p-2">
                         正在檢查本機 localStorage 與 IndexedDB 雙重保存狀態...
                     </p>
                     <div class="flex items-center gap-2">
                         <input type="text" id="room-code-input" class="sketch-input flex-1" placeholder="輸入共用房號（例如 TYO0319）" oninput="updateRoomCode(this.value)">
-                        <button type="button" onclick="openBackupModal()" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] px-3 py-1.5 text-[0.86rem] font-black shrink-0">備份/同步</button>
+                        <button type="button" onclick="openBackupModal()" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] px-2.5 py-1.5 text-[0.74rem] font-black shrink-0">備份/同步</button>
                     </div>
                 </div>
 
                 <!-- 去程航班卡片 -->
                 <div class="sketch-box collage-frame-blue p-3 bg-white relative">
                     <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.86rem] font-black">🛫 去程 OUTBOUND</span>
-                        <button type="button" onclick="openFlightModal('outbound')" class="sketch-btn bg-[#EFF6FF] text-[#1D4ED8] px-2.5 py-1 text-[0.82rem] font-black shrink-0">✏️ 編輯去程</button>
+                        <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">🛫 去程 OUTBOUND</span>
+                        <button type="button" onclick="openFlightModal('outbound')" class="sketch-btn bg-[#EFF6FF] text-[#1D4ED8] px-2.5 py-1 text-[0.72rem] font-black shrink-0">✏️ 編輯去程</button>
                     </div>
                     <div id="outbound-card-content" class="space-y-1.5"></div>
                 </div>
@@ -443,8 +444,8 @@
                 <!-- 回程航班卡片 -->
                 <div class="sketch-box collage-frame-orange p-3 bg-white relative">
                     <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.86rem] font-black">🛬 回程 INBOUND</span>
-                        <button type="button" onclick="openFlightModal('inbound')" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] px-2.5 py-1 text-[0.82rem] font-black shrink-0">✏️ 編輯回程</button>
+                        <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">🛬 回程 INBOUND</span>
+                        <button type="button" onclick="openFlightModal('inbound')" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] px-2.5 py-1 text-[0.72rem] font-black shrink-0">✏️ 編輯回程</button>
                     </div>
                     <div id="inbound-card-content" class="space-y-1.5"></div>
                 </div>
@@ -452,49 +453,59 @@
                 <!-- 旅伴名單管理 -->
                 <div class="sketch-box p-3 bg-white relative space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.86rem] font-black">👥 旅伴名單 TRAVELERS</span>
-                        <span class="text-[0.86rem] font-bold text-[#475569]">用於分帳計算</span>
+                        <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">👥 旅伴名單 TRAVELERS</span>
+                        <span class="text-[0.74rem] font-bold text-[#475569]">用於分帳計算</span>
                     </div>
-                    <div id="travelers-list" class="flex flex-wrap gap-2"></div>
+                    <div id="travelers-list" class="flex flex-wrap gap-1.5"></div>
                     <div class="flex gap-2 pt-1">
                         <input type="text" id="new-traveler-input" placeholder="輸入旅伴名字..." class="sketch-input flex-1">
-                        <button type="button" onclick="addTraveler()" class="sketch-btn bg-[#1D4ED8] text-white px-3.5 py-1.5 text-[0.88rem] font-black shrink-0">新增</button>
+                        <button type="button" onclick="addTraveler()" class="sketch-btn bg-[#1D4ED8] text-white px-3 py-1.5 text-[0.76rem] font-black shrink-0">新增</button>
                     </div>
                 </div>
 
                 <!-- 旅程基本設定與 PWA 安裝 / 資料管理工具 -->
                 <div class="sketch-box p-3 bg-white space-y-3">
-                    <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.86rem] font-black inline-block">⚙️ 旅程設定與資料管理</span>
+                    <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black inline-block">⚙️ 旅程設定與資料管理</span>
 
                     <div class="grid grid-cols-1 gap-2.5">
                         <div>
-                            <label class="block text-[0.88rem] font-bold text-[#475569] mb-1">旅遊主標題</label>
+                            <label class="block text-[0.74rem] font-bold text-[#475569] mb-1">旅遊主標題</label>
                             <input type="text" id="setting-trip-title" class="sketch-input" oninput="updateTripSettings()">
                         </div>
                         <div>
-                            <label class="block text-[0.88rem] font-bold text-[#475569] mb-1">日期區間</label>
+                            <label class="block text-[0.74rem] font-bold text-[#475569] mb-1">日期區間</label>
                             <input type="text" id="setting-trip-dates" class="sketch-input" oninput="updateTripSettings()">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 gap-2.5">
                         <div>
-                            <label class="block text-[0.88rem] font-bold text-[#475569] mb-1">日圓匯率（1 JPY = ? TWD）</label>
+                            <label class="block text-[0.74rem] font-bold text-[#475569] mb-1">日圓匯率（1 JPY = ? TWD）</label>
                             <input type="number" step="0.001" min="0.01" id="setting-exchange-rate" class="sketch-input font-hand font-bold" oninput="updateTripSettings()">
                         </div>
                         <div>
-                            <label class="block text-[0.88rem] font-bold text-[#475569] mb-1">PWA 主畫面安裝指引</label>
-                            <button type="button" onclick="openPwaGuideModal()" class="sketch-btn w-full bg-[#EFF6FF] text-[#1D4ED8] py-2 px-3 text-[0.88rem] font-black">
-                                📲 查看主畫面 App 說明
-                            </button>
-                        </div>
+                        <label class="block text-[0.74rem] font-bold text-[#475569] mb-1">PWA 主畫面安裝指引</label>
+                        <button type="button" onclick="openPwaGuideModal()" class="sketch-btn w-full bg-[#EFF6FF] text-[#1D4ED8] py-1.5 px-3 text-[0.76rem] font-black">
+                            📲 查看主畫面 App 說明
+                        </button>
                     </div>
+                </div>
 
-                    <div class="pt-2.5 border-t-2 border-dashed border-[#0F172A]/20 flex flex-col sm:flex-row gap-2">
-                        <button type="button" onclick="openBackupModal()" class="sketch-btn flex-1 bg-[#FFEDD5] text-[#0F172A] py-2 px-3 text-[0.86rem] font-black">
+                <!-- 主畫面 App 圖示預覽卡片 -->
+                <div class="bg-[#FAF8F5] border-[1.8px] border-[#0F172A] rounded-xl p-2.5 flex items-center gap-3">
+                    <img id="pwa-icon-preview-img" src="" alt="主畫面 App 圖示預覽" class="w-14 h-14 rounded-2xl border-2 border-[#0F172A] shadow-[2px_2px_0px_#0F172A] shrink-0 bg-[#FAF8F5] object-cover">
+                    <div class="min-w-0 flex-1 space-y-0.5">
+                        <div class="text-[0.8rem] font-black text-[#0F172A]">主畫面加入圖示預覽</div>
+                        <div class="text-[0.72rem] font-bold text-[#1D4ED8]">藍橘富士山＋東京鐵塔印章款</div>
+                        <div class="text-[0.7rem] text-[#475569] leading-snug">重新上傳 index.html 至 GitHub 後，重新加入主畫面即可套用新圖示。</div>
+                    </div>
+                </div>
+
+                <div class="pt-2.5 border-t-2 border-dashed border-[#0F172A]/20 flex flex-col sm:flex-row gap-2">
+                        <button type="button" onclick="openBackupModal()" class="sketch-btn flex-1 bg-[#FFEDD5] text-[#0F172A] py-1.5 px-3 text-[0.74rem] font-black">
                             📦 備份碼 / JSON
                         </button>
-                        <button type="button" onclick="resetDefaultData()" class="sketch-btn flex-1 bg-white text-[#EA580C] py-2 px-3 text-[0.86rem] font-black">
+                        <button type="button" onclick="resetDefaultData()" class="sketch-btn flex-1 bg-white text-[#EA580C] py-1.5 px-3 text-[0.74rem] font-black">
                             ↺ 還原預設五日行程
                         </button>
                     </div>
@@ -510,18 +521,18 @@
                 <!-- 總花費統計卡片 -->
                 <div class="sketch-box collage-frame-orange bg-[#FFF7ED] p-3 relative overflow-hidden">
                     <div class="flex items-center justify-between gap-2 flex-wrap mb-1.5">
-                        <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.86rem] font-black">💴 旅費總覽 EXPENSES</span>
-                        <span id="current-rate-badge" class="text-[0.84rem] font-hand font-bold text-[#1D4ED8] bg-white px-2.5 py-0.5 rounded-full border border-[#0F172A]">匯率 0.215</span>
+                        <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">💴 旅費總覽 EXPENSES</span>
+                        <span id="current-rate-badge" class="text-[0.72rem] font-hand font-bold text-[#1D4ED8] bg-white px-2 py-0.5 rounded-full border border-[#0F172A]">匯率 0.215</span>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2 my-2">
                         <div class="bg-white border-[1.8px] border-[#0F172A] rounded-lg p-2 text-center min-w-0">
-                            <div class="text-[0.86rem] font-bold text-[#475569]">預估日圓總計</div>
-                            <div id="total-jpy" class="font-hand text-[1.15rem] font-black text-[#1D4ED8] mt-0.5 truncate">¥ 0</div>
+                            <div class="text-[0.72rem] font-bold text-[#475569]">預估日圓總計</div>
+                            <div id="total-jpy" class="font-hand text-[0.98rem] font-black text-[#1D4ED8] mt-0.5 truncate">¥ 0</div>
                         </div>
                         <div class="bg-white border-[1.8px] border-[#0F172A] rounded-lg p-2 text-center min-w-0">
-                            <div class="text-[0.86rem] font-bold text-[#475569]">折合台幣總計</div>
-                            <div id="total-twd" class="font-hand text-[1.15rem] font-black text-[#EA580C] mt-0.5 truncate">NT$ 0</div>
+                            <div class="text-[0.72rem] font-bold text-[#475569]">折合台幣總計</div>
+                            <div id="total-twd" class="font-hand text-[0.98rem] font-black text-[#EA580C] mt-0.5 truncate">NT$ 0</div>
                         </div>
                     </div>
 
@@ -531,17 +542,17 @@
                 <!-- 智慧分帳結算卡片 -->
                 <div class="sketch-box collage-frame-blue p-3 bg-white relative space-y-2">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
-                        <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.86rem] font-black">🤝 分帳結算 SETTLEMENT</span>
-                        <span class="text-[0.84rem] font-bold text-[#475569]">最少轉帳建議</span>
+                        <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">🤝 分帳結算 SETTLEMENT</span>
+                        <span class="text-[0.72rem] font-bold text-[#475569]">最少轉帳建議</span>
                     </div>
-                    <div id="settlement-summary" class="space-y-1.5 text-[0.92rem]"></div>
+                    <div id="settlement-summary" class="space-y-1.5 text-[0.76rem]"></div>
                 </div>
 
                 <!-- 消費明細列表與新增按鈕 -->
                 <div class="space-y-2 w-full">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-black text-[1.04rem] text-[#0F172A]">🧾 消費明細紀錄</h3>
-                        <button type="button" onclick="openExpenseModal()" class="sketch-btn bg-[#F97316] text-white px-3 py-1.5 text-[0.86rem] font-black shrink-0">＋ 記一筆</button>
+                        <h3 class="font-black text-[0.88rem] text-[#0F172A]">🧾 消費明細紀錄</h3>
+                        <button type="button" onclick="openExpenseModal()" class="sketch-btn bg-[#F97316] text-white px-2.5 py-1 text-[0.74rem] font-black shrink-0">＋ 記一筆</button>
                     </div>
                     <div id="expenses-list" class="space-y-2"></div>
                 </div>
@@ -556,8 +567,8 @@
                 <!-- 打包進度卡片 -->
                 <div class="sketch-box collage-frame-orange bg-[#FFF7ED] p-3 relative space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.86rem] font-black">🎒 行前打包進度</span>
-                        <span id="packing-progress-text" class="font-hand text-[0.95rem] font-black text-[#1D4ED8]">0 / 0 (0%)</span>
+                        <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">🎒 行前打包進度</span>
+                        <span id="packing-progress-text" class="font-hand text-[0.82rem] font-black text-[#1D4ED8]">0 / 0 (0%)</span>
                     </div>
                     <div class="w-full h-3 bg-white border-[1.8px] border-[#0F172A] rounded-full overflow-hidden">
                         <div id="packing-progress-bar" class="h-full bg-[#1D4ED8] transition-all duration-300" style="width: 0%;"></div>
@@ -566,7 +577,7 @@
 
                 <!-- 新增準備物品 -->
                 <div class="sketch-box collage-frame-blue p-3 bg-white space-y-2.5">
-                    <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.86rem] font-black inline-block">＋ 新增準備物品</span>
+                    <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black inline-block">＋ 新增準備物品</span>
                     <div class="grid grid-cols-1 gap-2">
                         <select id="new-packing-cat" class="sketch-input">
                             <option value="證件與金錢">🪪 證件與金錢</option>
@@ -576,7 +587,7 @@
                         </select>
                         <input type="text" id="new-packing-name" placeholder="物品名稱..." class="sketch-input">
                     </div>
-                    <button type="button" onclick="addPackingItem()" class="sketch-btn w-full bg-[#1D4ED8] text-white py-2 text-[0.92rem] font-black">加入清單</button>
+                    <button type="button" onclick="addPackingItem()" class="sketch-btn w-full bg-[#1D4ED8] text-white py-1.5 text-[0.78rem] font-black">加入清單</button>
                 </div>
 
                 <!-- 分類清單容器 -->
@@ -588,21 +599,21 @@
         <!-- 底部固定導航列（行程、航班/設定、記帳、準備） -->
         <nav id="bottom-nav" aria-label="主分頁導航" class="bottom-nav-shell">
             <div class="bottom-nav-inner">
-                <button type="button" data-tab="itinerary" id="nav-itinerary" class="nav-btn min-h-[44px] flex flex-col items-center justify-center py-1 px-1 rounded-lg transition-all bg-[#F97316] text-white border-[1.8px] border-[#0F172A] shadow-[1px_1px_0px_#0F172A]">
-                    <span class="text-base leading-none pointer-events-none">🗓️</span>
-                    <span class="text-[0.8rem] font-black mt-0.5 pointer-events-none truncate">行程</span>
+                <button type="button" data-tab="itinerary" id="nav-itinerary" class="nav-btn min-h-[42px] flex flex-col items-center justify-center py-1 px-1 rounded-lg transition-all bg-[#F97316] text-white border-[1.8px] border-[#0F172A] shadow-[1px_1px_0px_#0F172A]">
+                    <span class="text-sm leading-none pointer-events-none">🗓️</span>
+                    <span class="text-[0.68rem] font-black mt-0.5 pointer-events-none truncate">行程</span>
                 </button>
-                <button type="button" data-tab="flight" id="nav-flight" class="nav-btn min-h-[44px] flex flex-col items-center justify-center py-1 px-1 rounded-lg transition-all border-[1.8px] border-transparent text-[#0F172A]">
-                    <span class="text-base leading-none pointer-events-none">✈️</span>
-                    <span class="text-[0.8rem] font-bold mt-0.5 pointer-events-none truncate">航班/設定</span>
+                <button type="button" data-tab="flight" id="nav-flight" class="nav-btn min-h-[42px] flex flex-col items-center justify-center py-1 px-1 rounded-lg transition-all border-[1.8px] border-transparent text-[#0F172A]">
+                    <span class="text-sm leading-none pointer-events-none">✈️</span>
+                    <span class="text-[0.68rem] font-bold mt-0.5 pointer-events-none truncate">航班/設定</span>
                 </button>
-                <button type="button" data-tab="expense" id="nav-expense" class="nav-btn min-h-[44px] flex flex-col items-center justify-center py-1 px-1 rounded-lg transition-all border-[1.8px] border-transparent text-[#0F172A]">
-                    <span class="text-base leading-none pointer-events-none">💰</span>
-                    <span class="text-[0.8rem] font-bold mt-0.5 pointer-events-none truncate">記帳</span>
+                <button type="button" data-tab="expense" id="nav-expense" class="nav-btn min-h-[42px] flex flex-col items-center justify-center py-1 px-1 rounded-lg transition-all border-[1.8px] border-transparent text-[#0F172A]">
+                    <span class="text-sm leading-none pointer-events-none">💰</span>
+                    <span class="text-[0.68rem] font-bold mt-0.5 pointer-events-none truncate">記帳</span>
                 </button>
-                <button type="button" data-tab="packing" id="nav-packing" class="nav-btn min-h-[44px] flex flex-col items-center justify-center py-1 px-1 rounded-lg transition-all border-[1.8px] border-transparent text-[#0F172A]">
-                    <span class="text-base leading-none pointer-events-none">🎒</span>
-                    <span class="text-[0.8rem] font-bold mt-0.5 pointer-events-none truncate">準備</span>
+                <button type="button" data-tab="packing" id="nav-packing" class="nav-btn min-h-[42px] flex flex-col items-center justify-center py-1 px-1 rounded-lg transition-all border-[1.8px] border-transparent text-[#0F172A]">
+                    <span class="text-sm leading-none pointer-events-none">🎒</span>
+                    <span class="text-[0.68rem] font-bold mt-0.5 pointer-events-none truncate">準備</span>
                 </button>
             </div>
         </nav>
@@ -612,26 +623,26 @@
     <!-- 彈窗 1：編輯橫幅主標題與副標題               -->
     <!-- ========================================== -->
     <div id="modal-banner-title" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-banner-title')">
-        <div class="modal-card space-y-3">
+        <div class="modal-card space-y-2.5">
             <div class="flex items-center justify-between">
-                <h3 class="text-[1.18rem] font-black text-[#0F172A]">✏️ 編輯手帳橫幅標題</h3>
-                <button type="button" onclick="closeModal('modal-banner-title')" class="sketch-btn bg-white px-2.5 py-1 text-[0.95rem] font-black">✕</button>
+                <h3 class="text-[0.94rem] font-black text-[#0F172A]">✏️ 編輯手帳橫幅標題</h3>
+                <button type="button" onclick="closeModal('modal-banner-title')" class="sketch-btn bg-white px-2 py-0.5 text-[0.78rem] font-black">✕</button>
             </div>
             <div>
-                <label class="block text-[0.9rem] font-bold text-[#475569] mb-1">交通 / 班次 / 訂位提醒</label>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">交通 / 班次 / 訂位提醒</label>
                 <input type="text" id="itin-transit-note" class="sketch-input" placeholder="例如 需預先買票 / TableCheck 訂位">
             </div>
             <div>
-                <label class="block text-[0.9rem] font-bold text-[#475569] mb-1">Google 地圖搜尋關鍵字（選填，留空則自動帶入地點）</label>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">Google 地圖搜尋關鍵字（選填，留空則自動帶入地點）</label>
                 <input type="text" id="itin-map-query" class="sketch-input" placeholder="例如 梅丘寿司の美登利 銀座店">
             </div>
             <div>
-                <label class="block text-[0.9rem] font-bold text-[#475569] mb-1">詳細備註與候選店家</label>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">詳細備註與候選店家</label>
                 <textarea id="itin-note" rows="4" class="sketch-input" placeholder="營業時間、候選店名、注意事項..."></textarea>
             </div>
             <div class="flex gap-2 pt-1">
-                <button type="button" onclick="closeModal('modal-itinerary')" class="sketch-btn flex-1 bg-white py-2 text-[0.95rem] font-bold">取消</button>
-                <button type="button" onclick="saveItineraryItem()" class="sketch-btn flex-1 bg-[#F97316] text-white py-2 text-[0.95rem] font-black">儲存行程</button>
+                <button type="button" onclick="closeModal('modal-itinerary')" class="sketch-btn flex-1 bg-white py-1.5 text-[0.78rem] font-bold">取消</button>
+                <button type="button" onclick="saveItineraryItem()" class="sketch-btn flex-1 bg-[#F97316] text-white py-1.5 text-[0.78rem] font-black">儲存行程</button>
             </div>
         </div>
     </div>
@@ -642,34 +653,34 @@
     <div id="modal-hotel" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-hotel')">
         <div class="modal-card space-y-2.5">
             <div class="flex items-center justify-between">
-                <h3 class="text-[1.18rem] font-black text-[#0F172A]">🏨 編輯今晚住宿資訊</h3>
-                <button type="button" onclick="closeModal('modal-hotel')" class="sketch-btn bg-white px-2.5 py-1 text-[0.95rem] font-black">✕</button>
+                <h3 class="text-[0.94rem] font-black text-[#0F172A]">🏨 編輯今晚住宿資訊</h3>
+                <button type="button" onclick="closeModal('modal-hotel')" class="sketch-btn bg-white px-2 py-0.5 text-[0.78rem] font-black">✕</button>
             </div>
             <div>
-                <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">飯店名稱</label>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">飯店名稱</label>
                 <input type="text" id="hotel-name-input" class="sketch-input">
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">入住 / 退房時間</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">入住 / 退房時間</label>
                     <input type="text" id="hotel-checkin-input" class="sketch-input">
                 </div>
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">入住狀態</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">入住狀態</label>
                     <input type="text" id="hotel-status-input" class="sketch-input">
                 </div>
             </div>
             <div>
-                <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">飯店地址</label>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">飯店地址</label>
                 <input type="text" id="hotel-address-input" class="sketch-input">
             </div>
             <div>
-                <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">住宿備註</label>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">住宿備註</label>
                 <textarea id="hotel-note-input" rows="2" class="sketch-input"></textarea>
             </div>
             <div class="flex gap-2 pt-1">
-                <button type="button" onclick="closeModal('modal-hotel')" class="sketch-btn flex-1 bg-white py-2 text-[0.95rem] font-bold">取消</button>
-                <button type="button" onclick="saveHotelInfo()" class="sketch-btn flex-1 bg-[#1D4ED8] text-white py-2 text-[0.95rem] font-black">儲存住宿</button>
+                <button type="button" onclick="closeModal('modal-hotel')" class="sketch-btn flex-1 bg-white py-1.5 text-[0.78rem] font-bold">取消</button>
+                <button type="button" onclick="saveHotelInfo()" class="sketch-btn flex-1 bg-[#1D4ED8] text-white py-1.5 text-[0.78rem] font-black">儲存住宿</button>
             </div>
         </div>
     </div>
@@ -680,47 +691,47 @@
     <div id="modal-flight" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-flight')">
         <div class="modal-card space-y-2.5">
             <div class="flex items-center justify-between">
-                <h3 id="flight-modal-title" class="text-[1.18rem] font-black text-[#0F172A]">✏️ 編輯航班</h3>
-                <button type="button" onclick="closeModal('modal-flight')" class="sketch-btn bg-white px-2.5 py-1 text-[0.95rem] font-black">✕</button>
+                <h3 id="flight-modal-title" class="text-[0.94rem] font-black text-[#0F172A]">✏️ 編輯航班</h3>
+                <button type="button" onclick="closeModal('modal-flight')" class="sketch-btn bg-white px-2 py-0.5 text-[0.78rem] font-black">✕</button>
             </div>
             <input type="hidden" id="flight-direction-input">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">航班代號</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">航班代號</label>
                     <input type="text" id="flight-code-input" class="sketch-input">
                 </div>
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">出發日期</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">出發日期</label>
                     <input type="text" id="flight-date-input" class="sketch-input">
                 </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">出發機場 / 航廈</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">出發機場 / 航廈</label>
                     <input type="text" id="flight-dep-airport-input" class="sketch-input">
                 </div>
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">起飛時間</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">起飛時間</label>
                     <input type="text" id="flight-dep-time-input" class="sketch-input">
                 </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">抵達機場 / 航廈</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">抵達機場 / 航廈</label>
                     <input type="text" id="flight-arr-airport-input" class="sketch-input">
                 </div>
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">降落時間</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">降落時間</label>
                     <input type="text" id="flight-arr-time-input" class="sketch-input">
                 </div>
             </div>
             <div>
-                <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">行李額度與選位備註</label>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">行李額度與選位備註</label>
                 <textarea id="flight-note-input" rows="3" class="sketch-input"></textarea>
             </div>
             <div class="flex gap-2 pt-1">
-                <button type="button" onclick="closeModal('modal-flight')" class="sketch-btn flex-1 bg-white py-2 text-[0.95rem] font-bold">取消</button>
-                <button type="button" onclick="saveFlightInfo()" class="sketch-btn flex-1 bg-[#1D4ED8] text-white py-2 text-[0.95rem] font-black">儲存航班</button>
+                <button type="button" onclick="closeModal('modal-flight')" class="sketch-btn flex-1 bg-white py-1.5 text-[0.78rem] font-bold">取消</button>
+                <button type="button" onclick="saveFlightInfo()" class="sketch-btn flex-1 bg-[#1D4ED8] text-white py-1.5 text-[0.78rem] font-black">儲存航班</button>
             </div>
         </div>
     </div>
@@ -731,20 +742,20 @@
     <div id="modal-expense" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-expense')">
         <div class="modal-card space-y-2.5">
             <div class="flex items-center justify-between">
-                <h3 class="text-[1.18rem] font-black text-[#0F172A]">💰 新增一筆消費</h3>
-                <button type="button" onclick="closeModal('modal-expense')" class="sketch-btn bg-white px-2.5 py-1 text-[0.95rem] font-black">✕</button>
+                <h3 class="text-[0.94rem] font-black text-[#0F172A]">💰 新增一筆消費</h3>
+                <button type="button" onclick="closeModal('modal-expense')" class="sketch-btn bg-white px-2 py-0.5 text-[0.78rem] font-black">✕</button>
             </div>
             <div>
-                <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">消費項目名稱</label>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">消費項目名稱</label>
                 <input type="text" id="exp-title" class="sketch-input" placeholder="例如：梅丘壽司美登利 / 富士急行車票">
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">金額</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">金額</label>
                     <input type="number" step="any" min="0" id="exp-amount" class="sketch-input font-hand font-bold" placeholder="1500">
                 </div>
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">幣別</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">幣別</label>
                     <select id="exp-currency" class="sketch-input">
                         <option value="JPY">日圓 (JPY)</option>
                         <option value="TWD">台幣 (TWD)</option>
@@ -753,7 +764,7 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">類別</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">類別</label>
                     <select id="exp-category" class="sketch-input">
                         <option value="美食">🍽️ 美食</option>
                         <option value="交通">🚆 交通</option>
@@ -763,17 +774,17 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">付款人</label>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">付款人</label>
                     <select id="exp-payer" class="sketch-input"></select>
                 </div>
             </div>
             <div>
-                <label class="block text-[0.95rem] font-bold text-[#475569] mb-1">分攤對象（勾選參與分帳的旅伴）</label>
-                <div id="exp-split-checkboxes" class="flex flex-wrap gap-3 bg-white border-[1.8px] border-[#0F172A] rounded-lg p-2.5 text-[0.95rem]"></div>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">分攤對象（勾選參與分帳的旅伴）</label>
+                <div id="exp-split-checkboxes" class="flex flex-wrap gap-3 bg-white border-[1.8px] border-[#0F172A] rounded-lg p-2 text-[0.78rem]"></div>
             </div>
             <div class="flex gap-2 pt-1">
-                <button type="button" onclick="closeModal('modal-expense')" class="sketch-btn flex-1 bg-white py-2 text-[0.95rem] font-bold">取消</button>
-                <button type="button" onclick="saveExpense()" class="sketch-btn flex-1 bg-[#F97316] text-white py-2 text-[0.95rem] font-black">儲存消費</button>
+                <button type="button" onclick="closeModal('modal-expense')" class="sketch-btn flex-1 bg-white py-1.5 text-[0.78rem] font-bold">取消</button>
+                <button type="button" onclick="saveExpense()" class="sketch-btn flex-1 bg-[#F97316] text-white py-1.5 text-[0.78rem] font-black">儲存消費</button>
             </div>
         </div>
     </div>
@@ -784,19 +795,19 @@
     <div id="modal-backup" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-backup')">
         <div class="modal-card space-y-2.5">
             <div class="flex items-center justify-between">
-                <h3 class="text-[1.18rem] font-black text-[#0F172A]">📦 備份碼與 JSON 匯出 / 匯入</h3>
-                <button type="button" onclick="closeModal('modal-backup')" class="sketch-btn bg-white px-2.5 py-1 text-[0.95rem] font-black">✕</button>
+                <h3 class="text-[0.94rem] font-black text-[#0F172A]">📦 備份碼與 JSON 匯出 / 匯入</h3>
+                <button type="button" onclick="closeModal('modal-backup')" class="sketch-btn bg-white px-2 py-0.5 text-[0.78rem] font-black">✕</button>
             </div>
-            <p class="text-[0.95rem] leading-relaxed text-[#334155]">
+            <p class="text-[0.76rem] leading-relaxed text-[#334155]">
                 可用於跨裝置傳送行程與記帳，或保留一份自己的修改備份。貼上 JSON 後點「立即匯入」。
             </p>
-            <textarea id="backup-data-textarea" rows="6" class="sketch-input font-hand text-[0.92rem]"></textarea>
+            <textarea id="backup-data-textarea" rows="6" class="sketch-input font-hand text-[0.76rem]"></textarea>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <button type="button" onclick="exportBackupJson()" class="sketch-btn bg-[#EFF6FF] text-[#1D4ED8] py-2 px-2 text-[0.9rem] font-black">匯出 JSON</button>
-                <button type="button" onclick="copyBackupText()" class="sketch-btn bg-[#FFEDD5] text-[#0F172A] py-2 px-2 text-[0.9rem] font-black">複製內容</button>
-                <button type="button" onclick="importBackupJson()" class="sketch-btn bg-[#1D4ED8] text-white py-2 px-2 text-[0.9rem] font-black">立即匯入</button>
+                <button type="button" onclick="exportBackupJson()" class="sketch-btn bg-[#EFF6FF] text-[#1D4ED8] py-1.5 px-2 text-[0.74rem] font-black">匯出 JSON</button>
+                <button type="button" onclick="copyBackupText()" class="sketch-btn bg-[#FFEDD5] text-[#0F172A] py-1.5 px-2 text-[0.74rem] font-black">複製內容</button>
+                <button type="button" onclick="importBackupJson()" class="sketch-btn bg-[#1D4ED8] text-white py-1.5 px-2 text-[0.74rem] font-black">立即匯入</button>
             </div>
-            <div id="backup-feedback" class="text-[0.95rem] font-bold text-[#EA580C] min-h-[20px]"></div>
+            <div id="backup-feedback" class="text-[0.76rem] font-bold text-[#EA580C] min-h-[18px]"></div>
         </div>
     </div>
 
@@ -806,21 +817,21 @@
     <div id="modal-pwa-guide" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-pwa-guide')">
         <div class="modal-card space-y-2.5">
             <div class="flex items-center justify-between">
-                <h3 class="text-[1.18rem] font-black text-[#0F172A]">📲 主畫面 App 使用提醒</h3>
-                <button type="button" onclick="closeModal('modal-pwa-guide')" class="sketch-btn bg-white px-2.5 py-1 text-[0.95rem] font-black">✕</button>
+                <h3 class="text-[0.94rem] font-black text-[#0F172A]">📲 主畫面 App 使用提醒</h3>
+                <button type="button" onclick="closeModal('modal-pwa-guide')" class="sketch-btn bg-white px-2 py-0.5 text-[0.78rem] font-black">✕</button>
             </div>
-            <ul class="text-[0.98rem] leading-relaxed space-y-2 text-[#334155] list-disc pl-5">
+            <ul class="text-[0.78rem] leading-relaxed space-y-1.5 text-[#334155] list-disc pl-5">
                 <li><strong>iPhone（Safari）</strong>：點底部「分享」→「加入主畫面」→「新增」。</li>
                 <li><strong>Android（Chrome）</strong>：點右上角「⋮」→「加到主畫面」或「安裝應用程式」。</li>
                 <li><strong>保存機制</strong>：所有修改會同時寫入 localStorage 與 IndexedDB，並在切換背景時自動 flush。</li>
                 <li><strong>更新 GitHub</strong>：下載最新檔案改名 index.html，至 GitHub 倉庫上傳覆蓋並 Commit 即可。</li>
             </ul>
-            <button type="button" onclick="closeModal('modal-pwa-guide')" class="sketch-btn w-full bg-[#1D4ED8] text-white py-2 text-[0.98rem] font-black">知道了</button>
+            <button type="button" onclick="closeModal('modal-pwa-guide')" class="sketch-btn w-full bg-[#1D4ED8] text-white py-1.5 text-[0.78rem] font-black">知道了</button>
         </div>
     </div>
 
     <!-- 輕量提示吐司 -->
-    <div id="toast-msg" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] bg-[#0F172A] text-white text-[0.95rem] font-bold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 max-w-[92vw] truncate"></div>
+    <div id="toast-msg" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] bg-[#0F172A] text-white text-[0.78rem] font-bold px-3.5 py-1.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 max-w-[92vw] truncate"></div>
 
     <script>
         /**
@@ -1423,11 +1434,49 @@
         let storageModeLabel = 'localStorage + IndexedDB';
 
         // ==========================================
-        // PWA Manifest 與 Service Worker 安全註冊
+        // PWA Manifest、Apple Touch Icon 與 Service Worker 安全註冊
         // ==========================================
+        function buildCustomJournalIconSvgDataUrl() {
+            const svgMarkup = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+                    <defs>
+                        <linearGradient id="skyGrad" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#EFF6FF"/>
+                            <stop offset="55%" stop-color="#FAF8F5"/>
+                            <stop offset="100%" stop-color="#FFF7ED"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="180" height="180" rx="40" fill="url(#skyGrad)"/>
+                    <rect x="10" y="10" width="160" height="160" rx="32" stroke="#0F172A" stroke-width="5" stroke-dasharray="10 6" opacity="0.35"/>
+                    <circle cx="136" cy="44" r="20" fill="#F97316" stroke="#0F172A" stroke-width="4.5"/>
+                    <circle cx="136" cy="44" r="26" stroke="#F97316" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.7"/>
+                    <path d="M18 134L62 56C66 49 78 49 82 56L126 134C129 139 125 144 120 144H24C19 144 15 139 18 134Z" fill="#1D4ED8" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M62 56C66 49 78 49 82 56L94 78L83 72L72 82L61 72L50 78L62 56Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M126 42L120 96H132L126 42Z" fill="#F97316" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M115 96H137L143 136H109L115 96Z" fill="#FB923C" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M112 72H140" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M110 96H142" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M14 148C28 140 42 156 58 148C74 140 88 156 104 148C120 140 134 156 150 148C158 144 164 147 168 150" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="20" y="20" width="66" height="24" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+                    <text x="53" y="36" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="13" font-weight="900">03/19-23</text>
+                </svg>
+            `.trim();
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
+        }
+
         function registerPwaRuntime() {
+            const customIconUrl = buildCustomJournalIconSvgDataUrl();
             try {
-                const svgIcon = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#FAF8F5"/><path d="M8 50L25 18C27 15 37 15 39 18L56 50C57 52 55 54 53 54H11C9 54 7 52 8 50Z" fill="#1D4ED8" stroke="#0F172A" stroke-width="2.6"/><circle cx="50" cy="14" r="5.5" fill="#F97316" stroke="#0F172A" stroke-width="2"/></svg>');
+                const appleLink = document.getElementById('apple-touch-icon-link');
+                if (appleLink) appleLink.href = customIconUrl;
+
+                const previewImg = document.getElementById('pwa-icon-preview-img');
+                if (previewImg) previewImg.src = customIconUrl;
+            } catch (_) {
+                // 忽略圖示元素更新例外
+            }
+
+            try {
                 const manifestObj = {
                     name: '日本東京五日遊 🗼 藍橘手繪旅遊手帳',
                     short_name: '東京手帳',
@@ -1437,10 +1486,16 @@
                     theme_color: '#FAF8F5',
                     icons: [
                         {
-                            src: `data:image/svg+xml,${svgIcon}`,
-                            sizes: '192x192',
+                            src: customIconUrl,
+                            sizes: '180x180',
                             type: 'image/svg+xml',
                             purpose: 'any'
+                        },
+                        {
+                            src: customIconUrl,
+                            sizes: '512x512',
+                            type: 'image/svg+xml',
+                            purpose: 'any maskable'
                         }
                     ]
                 };
@@ -1840,7 +1895,7 @@
             if (timelineEl) {
                 if (!dayObj.items.length) {
                     timelineEl.innerHTML = `
-                        <div class="sketch-box bg-white p-3.5 text-center text-[0.94rem] font-bold text-[#475569]">
+                        <div class="sketch-box bg-white p-3.5 text-center text-[0.8rem] font-bold text-[#475569]">
                             這天目前還沒有行程站點，點下方「＋ 新增這天的行程景點」開始規劃吧！
                         </div>
                     `;
@@ -1858,19 +1913,21 @@
                                 <div class="flex items-start justify-between gap-1.5">
                                     <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                                         <span class="time-badge ${timeBadgeCls}">${escapeHtml(item.time)}</span>
-                                        <span class="text-[0.78rem] font-black px-2 py-0.5 rounded-full border border-[#0F172A] ${tMeta.badgeBg}">${escapeHtml(tMeta.label)}</span>
-                                        ${item.duration ? `<span class="text-[0.8rem] font-hand font-bold text-[#475569]">⏱ ${escapeHtml(item.duration)}</span>` : ''}
+                                        <span class="text-[0.68rem] font-black px-2 py-0.5 rounded-full border border-[#0F172A] ${tMeta.badgeBg}">${escapeHtml(tMeta.label)}</span>
+                                        ${item.duration ? `<span class="text-[0.7rem] font-hand font-bold text-[#475569]">⏱ ${escapeHtml(item.duration)}</span>` : ''}
                                     </div>
                                     <div class="flex items-center gap-1 shrink-0">
-                                        <button type="button" onclick="openItineraryModal('${escapeHtml(item.id)}')" class="sketch-btn bg-[#FAF8F5] text-[#0F172A] px-2 py-0.5 text-[0.78rem] font-bold min-h-[32px]">編輯</button>
-                                        <button type="button" onclick="deleteItineraryItem('${escapeHtml(item.id)}')" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] px-2 py-0.5 text-[0.78rem] font-bold min-h-[32px]">✕</button>
+                                        <button type="button" onclick="openItineraryModal('${escapeHtml(item.id)}')" class="sketch-btn bg-[#FAF8F5] text-[#0F172A] px-2 py-0.5 text-[0.7rem] font-bold min-h-[28px]">編輯</button>
+                                        <button type="button" onclick="deleteItineraryItem('${escapeHtml(item.id)}')" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] px-2 py-0.5 text-[0.7rem] font-bold min-h-[28px]">✕</button>
                                     </div>
                                 </div>
 
+                                <div class="text-[0.88rem] font-black text-[#0F172A] leading-snug">${escapeHtml(item.title)}</div>
+
                                 <div class="flex items-start justify-between gap-2">
                                     <div class="min-w-0 flex-1 space-y-0.5">
-                                        ${item.location ? `<div class="text-[0.88rem] font-bold text-[#1D4ED8] leading-snug">📍 ${escapeHtml(item.location)}</div>` : ''}
-                                        ${item.transitNote ? `<div class="text-[0.88rem] font-bold text-[#EA580C] leading-snug">🕒 ${escapeHtml(item.transitNote)}</div>` : ''}
+                                        ${item.location ? `<div class="text-[0.74rem] font-bold text-[#1D4ED8] leading-snug">📍 ${escapeHtml(item.location)}</div>` : ''}
+                                        ${item.transitNote ? `<div class="text-[0.74rem] font-bold text-[#EA580C] leading-snug">🕒 ${escapeHtml(item.transitNote)}</div>` : ''}
                                     </div>
                                     <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 地圖" title="開啟 Google 地圖" class="sketch-btn bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] w-8 h-8 min-w-[32px] min-h-[32px] p-0 inline-flex items-center justify-center shrink-0 no-underline">
                                         <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1880,7 +1937,7 @@
                                     </a>
                                 </div>
 
-                                ${safeNoteHtml ? `<div class="text-[0.88rem] leading-relaxed text-[#334155] bg-[#FAF8F5] border border-dashed border-[#0F172A]/25 rounded-lg px-2.5 py-1.5 compact-note-clamp">${safeNoteHtml}</div>` : ''}
+                                ${safeNoteHtml ? `<div class="text-[0.72rem] leading-relaxed text-[#334155] bg-[#FAF8F5] border border-dashed border-[#0F172A]/25 rounded-lg px-2.5 py-1.5 compact-note-clamp">${safeNoteHtml}</div>` : ''}
                             </div>
                         `;
                     }).join('');
@@ -1895,10 +1952,10 @@
                     hotelMapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hQuery)}`;
                 }
                 hotelEl.innerHTML = `
-                    <div class="text-[1.02rem] font-black text-[#0F172A] leading-snug">${escapeHtml(dayObj.hotel.name)} <span class="text-[0.84rem] font-bold text-[#1D4ED8]">(${escapeHtml(dayObj.hotel.status || '')})</span></div>
-                    <div class="text-[0.88rem] font-bold text-[#334155] leading-relaxed">🕒 ${escapeHtml(dayObj.hotel.checkin || '')}</div>
-                    <div class="text-[0.88rem] font-bold text-[#1D4ED8] leading-relaxed">📍 ${escapeHtml(dayObj.hotel.address || '')}</div>
-                    ${dayObj.hotel.note ? `<div class="text-[0.86rem] leading-relaxed text-[#475569] pt-0.5">${escapeHtml(dayObj.hotel.note)}</div>` : ''}
+                    <div class="text-[0.88rem] font-black text-[#0F172A] leading-snug">${escapeHtml(dayObj.hotel.name)} <span class="text-[0.72rem] font-bold text-[#1D4ED8]">(${escapeHtml(dayObj.hotel.status || '')})</span></div>
+                    <div class="text-[0.74rem] font-bold text-[#334155] leading-relaxed">🕒 ${escapeHtml(dayObj.hotel.checkin || '')}</div>
+                    <div class="text-[0.74rem] font-bold text-[#1D4ED8] leading-relaxed">📍 ${escapeHtml(dayObj.hotel.address || '')}</div>
+                    ${dayObj.hotel.note ? `<div class="text-[0.72rem] leading-relaxed text-[#475569] pt-0.5">${escapeHtml(dayObj.hotel.note)}</div>` : ''}
                 `;
             }
 
@@ -1906,8 +1963,8 @@
             if (backupEl) {
                 backupEl.innerHTML = BACKUP_OTHER_SPOTS.map((spot) => `
                     <div class="bg-white/90 border border-[#0F172A]/30 rounded-lg p-2.5 space-y-1">
-                        <div class="font-black text-[0.94rem] text-[#0F172A]">${escapeHtml(spot.group)}</div>
-                        <div class="text-[0.88rem] text-[#334155] leading-relaxed">${escapeHtml(spot.detail)}</div>
+                        <div class="font-black text-[0.78rem] text-[#0F172A]">${escapeHtml(spot.group)}</div>
+                        <div class="text-[0.72rem] text-[#334155] leading-relaxed">${escapeHtml(spot.detail)}</div>
                     </div>
                 `).join('');
             }
@@ -2022,11 +2079,11 @@
             if (outEl) {
                 outEl.innerHTML = `
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-hand text-[1.22rem] font-black text-[#1D4ED8]">${escapeHtml(out.code)}</span>
-                        <span class="text-[0.98rem] font-bold text-[#475569]">${escapeHtml(out.date)}</span>
+                        <span class="font-hand text-[0.98rem] font-black text-[#1D4ED8]">${escapeHtml(out.code)}</span>
+                        <span class="text-[0.76rem] font-bold text-[#475569]">${escapeHtml(out.date)}</span>
                     </div>
-                    <div class="text-[1.05rem] font-black text-[#0F172A] leading-snug">${escapeHtml(out.depAirport)}（${escapeHtml(out.depTime)}）→ ${escapeHtml(out.arrAirport)}（${escapeHtml(out.arrTime)}）</div>
-                    ${out.note ? `<div class="text-[0.98rem] leading-relaxed text-[#334155] bg-[#FAF8F5] rounded-lg p-2 border border-dashed border-[#0F172A]/20">${escapeHtml(out.note)}</div>` : ''}
+                    <div class="text-[0.84rem] font-black text-[#0F172A] leading-snug">${escapeHtml(out.depAirport)}（${escapeHtml(out.depTime)}）→ ${escapeHtml(out.arrAirport)}（${escapeHtml(out.arrTime)}）</div>
+                    ${out.note ? `<div class="text-[0.72rem] leading-relaxed text-[#334155] bg-[#FAF8F5] rounded-lg p-2 border border-dashed border-[#0F172A]/20">${escapeHtml(out.note)}</div>` : ''}
                 `;
             }
 
@@ -2034,20 +2091,20 @@
             if (innEl) {
                 innEl.innerHTML = `
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-hand text-[1.22rem] font-black text-[#EA580C]">${escapeHtml(inn.code)}</span>
-                        <span class="text-[0.98rem] font-bold text-[#475569]">${escapeHtml(inn.date)}</span>
+                        <span class="font-hand text-[0.98rem] font-black text-[#EA580C]">${escapeHtml(inn.code)}</span>
+                        <span class="text-[0.76rem] font-bold text-[#475569]">${escapeHtml(inn.date)}</span>
                     </div>
-                    <div class="text-[1.05rem] font-black text-[#0F172A] leading-snug">${escapeHtml(inn.depAirport)}（${escapeHtml(inn.depTime)}）→ ${escapeHtml(inn.arrAirport)}（${escapeHtml(inn.arrTime)}）</div>
-                    ${inn.note ? `<div class="text-[0.98rem] leading-relaxed text-[#334155] bg-[#FAF8F5] rounded-lg p-2 border border-dashed border-[#0F172A]/20">${escapeHtml(inn.note)}</div>` : ''}
+                    <div class="text-[0.84rem] font-black text-[#0F172A] leading-snug">${escapeHtml(inn.depAirport)}（${escapeHtml(inn.depTime)}）→ ${escapeHtml(inn.arrAirport)}（${escapeHtml(inn.arrTime)}）</div>
+                    ${inn.note ? `<div class="text-[0.72rem] leading-relaxed text-[#334155] bg-[#FAF8F5] rounded-lg p-2 border border-dashed border-[#0F172A]/20">${escapeHtml(inn.note)}</div>` : ''}
                 `;
             }
 
             const travelersEl = document.getElementById('travelers-list');
             if (travelersEl) {
                 travelersEl.innerHTML = appState.travelers.map((name, idx) => `
-                    <span class="inline-flex items-center gap-1.5 bg-[#EFF6FF] border-[1.5px] border-[#0F172A] rounded-full px-3 py-1 text-[0.96rem] font-black text-[#0F172A]">
+                    <span class="inline-flex items-center gap-1.5 bg-[#EFF6FF] border-[1.5px] border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.76rem] font-black text-[#0F172A]">
                         ${escapeHtml(name)}
-                        ${appState.travelers.length > 1 ? `<button type="button" onclick="removeTraveler(${idx})" class="text-[#EA580C] font-black ml-0.5 text-[1.05rem]">×</button>` : ''}
+                        ${appState.travelers.length > 1 ? `<button type="button" onclick="removeTraveler(${idx})" class="text-[#EA580C] font-black ml-0.5 text-[0.84rem]">×</button>` : ''}
                     </span>
                 `).join('');
             }
@@ -2202,13 +2259,13 @@
             if (catContainer) {
                 const entries = Object.entries(catTotals);
                 if (!entries.length) {
-                    catContainer.innerHTML = `<div class="text-[0.96rem] text-[#475569]">尚無消費分類統計</div>`;
+                    catContainer.innerHTML = `<div class="text-[0.74rem] text-[#475569]">尚無消費分類統計</div>`;
                 } else {
                     catContainer.innerHTML = entries.map(([cat, val]) => {
                         const pct = totalTwd > 0 ? Math.min(100, Math.round((val / totalTwd) * 100)) : 0;
                         return `
                             <div class="space-y-1">
-                                <div class="flex justify-between text-[0.96rem] font-bold">
+                                <div class="flex justify-between text-[0.74rem] font-bold">
                                     <span>${escapeHtml(cat)}</span>
                                     <span class="font-hand">NT$ ${Math.round(val).toLocaleString()} (${pct}%)</span>
                                 </div>
@@ -2248,29 +2305,29 @@
 
                 settlementEl.innerHTML = transfers.length
                     ? transfers.map((line) => `<div class="bg-[#EFF6FF] border border-[#0F172A]/40 rounded-lg px-2.5 py-1.5 font-bold text-[#0F172A]">${line}</div>`).join('')
-                    : `<div class="text-[0.96rem] font-bold text-[#475569]">目前帳目已平衡，無需額外轉帳。</div>`;
+                    : `<div class="text-[0.74rem] font-bold text-[#475569]">目前帳目已平衡，無需額外轉帳。</div>`;
             }
 
             const listEl = document.getElementById('expenses-list');
             if (listEl) {
                 if (!appState.expenses.length) {
-                    listEl.innerHTML = `<div class="sketch-box bg-white p-3.5 text-center text-[1rem] font-bold text-[#475569]">還沒有記帳紀錄，點右上角「＋ 記一筆」開始吧！</div>`;
+                    listEl.innerHTML = `<div class="sketch-box bg-white p-3.5 text-center text-[0.78rem] font-bold text-[#475569]">還沒有記帳紀錄，點右上角「＋ 記一筆」開始吧！</div>`;
                 } else {
                     listEl.innerHTML = appState.expenses.map((exp) => {
                         const currSym = exp.currency === 'JPY' ? '¥' : 'NT$';
                         const splitText = Array.isArray(exp.splitWith) && exp.splitWith.length ? exp.splitWith.join('、') : appState.travelers.join('、');
                         return `
-                            <div class="sketch-box bg-white px-3 py-2.5 flex items-center justify-between gap-2">
+                            <div class="sketch-box bg-white px-3 py-2 flex items-center justify-between gap-2">
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-1.5 flex-wrap">
-                                        <span class="text-[0.86rem] font-black px-2 py-0.5 rounded-full bg-[#FFF7ED] text-[#EA580C] border border-[#0F172A]">${escapeHtml(exp.category || '美食')}</span>
-                                        <span class="text-[1.06rem] font-black text-[#0F172A] leading-snug">${escapeHtml(exp.title)}</span>
+                                        <span class="text-[0.68rem] font-black px-2 py-0.5 rounded-full bg-[#FFF7ED] text-[#EA580C] border border-[#0F172A]">${escapeHtml(exp.category || '美食')}</span>
+                                        <span class="text-[0.84rem] font-black text-[#0F172A] leading-snug">${escapeHtml(exp.title)}</span>
                                     </div>
-                                    <div class="text-[0.94rem] text-[#475569] mt-1 leading-relaxed">付款：${escapeHtml(exp.payer)}｜分攤：${escapeHtml(splitText)}</div>
+                                    <div class="text-[0.72rem] text-[#475569] mt-0.5 leading-relaxed">付款：${escapeHtml(exp.payer)}｜分攤：${escapeHtml(splitText)}</div>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
-                                    <span class="font-hand text-[1.04rem] font-black text-[#1D4ED8]">${currSym} ${Number(exp.amount || 0).toLocaleString()}</span>
-                                    <button type="button" onclick="deleteExpense('${escapeHtml(exp.id)}')" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] px-2 py-1 text-[0.86rem] font-bold min-h-[36px]">✕</button>
+                                    <span class="font-hand text-[0.88rem] font-black text-[#1D4ED8]">${currSym} ${Number(exp.amount || 0).toLocaleString()}</span>
+                                    <button type="button" onclick="deleteExpense('${escapeHtml(exp.id)}')" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] px-2 py-0.5 text-[0.72rem] font-bold min-h-[28px]">✕</button>
                                 </div>
                             </div>
                         `;
@@ -2355,19 +2412,19 @@
                 return `
                     <div class="sketch-box bg-white p-3 space-y-2">
                         <div class="flex items-center justify-between">
-                            <span class="text-[1.06rem] font-black text-[#1D4ED8]">${escapeHtml(cat)}</span>
-                            <span class="text-[0.94rem] font-hand font-bold text-[#475569]">${items.filter((x) => x.checked).length}/${items.length}</span>
+                            <span class="text-[0.86rem] font-black text-[#1D4ED8]">${escapeHtml(cat)}</span>
+                            <span class="text-[0.74rem] font-hand font-bold text-[#475569]">${items.filter((x) => x.checked).length}/${items.length}</span>
                         </div>
                         <div class="space-y-1.5">
                             ${items.length ? items.map((item) => `
-                                <div class="flex items-center justify-between gap-2 bg-[#FAF8F5] border border-[#0F172A]/20 rounded-lg px-2.5 py-2">
+                                <div class="flex items-center justify-between gap-2 bg-[#FAF8F5] border border-[#0F172A]/20 rounded-lg px-2.5 py-1.5">
                                     <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
-                                        <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="togglePackingItem('${escapeHtml(item.id)}')" class="accent-[#F97316] w-5 h-5 shrink-0">
-                                        <span class="text-[1rem] leading-snug font-bold ${item.checked ? 'line-through text-[#94A3B8]' : 'text-[#0F172A]'}">${escapeHtml(item.name)}</span>
+                                        <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="togglePackingItem('${escapeHtml(item.id)}')" class="accent-[#F97316] w-4 h-4 shrink-0">
+                                        <span class="text-[0.8rem] leading-snug font-bold ${item.checked ? 'line-through text-[#94A3B8]' : 'text-[#0F172A]'}">${escapeHtml(item.name)}</span>
                                     </label>
-                                    <button type="button" onclick="deletePackingItem('${escapeHtml(item.id)}')" class="text-[1rem] font-black text-[#EA580C] px-1.5 py-0.5 shrink-0">✕</button>
+                                    <button type="button" onclick="deletePackingItem('${escapeHtml(item.id)}')" class="text-[0.78rem] font-black text-[#EA580C] px-1.5 py-0.5 shrink-0">✕</button>
                                 </div>
-                            `).join('') : `<div class="text-[0.96rem] text-[#64748B]">尚無此分類項目</div>`}
+                            `).join('') : `<div class="text-[0.74rem] text-[#64748B]">尚無此分類項目</div>`}
                         </div>
                     </div>
                 `;
