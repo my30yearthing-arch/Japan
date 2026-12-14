@@ -261,6 +261,61 @@
             overflow: hidden;
         }
 
+        /* 票根／時間軸去回程登機卡片樣式 */
+        .ticket-stub-card {
+            background-color: #FFFDF9;
+            border: 2px solid var(--ink-navy);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 2px 2px 0px var(--ink-navy);
+        }
+
+        .ticket-stub-top {
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 2px dashed rgba(15, 23, 42, 0.35);
+        }
+
+        .ticket-stub-body {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ticket-node-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .ticket-node-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            border: 2px solid var(--ink-navy);
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .ticket-quick-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .ticket-quick-cell {
+            background-color: #FFFFFF;
+            border: 1.5px solid rgba(15, 23, 42, 0.28);
+            border-radius: 9px;
+            padding: 6px 8px;
+            min-width: 0;
+        }
+
         /* 嚴格五等分日期分頁切換網格 */
         .day-tabs-grid {
             display: grid;
@@ -438,7 +493,7 @@
                         <span class="bg-[#1D4ED8] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">🛫 去程 OUTBOUND</span>
                         <button type="button" onclick="openFlightModal('outbound')" class="sketch-btn bg-[#EFF6FF] text-[#1D4ED8] px-2.5 py-1 text-[0.72rem] font-black shrink-0">✏️ 編輯去程</button>
                     </div>
-                    <div id="outbound-card-content" class="space-y-1.5"></div>
+                    <div id="outbound-card-content" class="space-y-2"></div>
                 </div>
 
                 <!-- 回程航班卡片 -->
@@ -447,7 +502,7 @@
                         <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">🛬 回程 INBOUND</span>
                         <button type="button" onclick="openFlightModal('inbound')" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] px-2.5 py-1 text-[0.72rem] font-black shrink-0">✏️ 編輯回程</button>
                     </div>
-                    <div id="inbound-card-content" class="space-y-1.5"></div>
+                    <div id="inbound-card-content" class="space-y-2"></div>
                 </div>
 
                 <!-- 旅伴名單管理 -->
@@ -493,10 +548,10 @@
 
                 <!-- 主畫面 App 圖示預覽卡片 -->
                 <div class="bg-[#FAF8F5] border-[1.8px] border-[#0F172A] rounded-xl p-2.5 flex items-center gap-3">
-                    <img id="pwa-icon-preview-img" src="" alt="主畫面 App 圖示預覽" class="w-14 h-14 rounded-2xl border-2 border-[#0F172A] shadow-[2px_2px_0px_#0F172A] shrink-0 bg-[#FAF8F5] object-cover">
+                    <img id="pwa-icon-preview-img" src="" alt="主畫面 App 圖示預覽" class="w-14 h-14 rounded-2xl border-2 border-[#0F172A] shadow-[2px_2px_0px_#0F172A] shrink-0 bg-[#FFFDF9] object-cover">
                     <div class="min-w-0 flex-1 space-y-0.5">
                         <div class="text-[0.8rem] font-black text-[#0F172A]">主畫面加入圖示預覽</div>
-                        <div class="text-[0.72rem] font-bold text-[#1D4ED8]">藍橘富士山＋東京鐵塔印章款</div>
+                        <div class="text-[0.72rem] font-bold text-[#0052B4]">復古明信片底片框・富士山與東京鐵塔印章</div>
                         <div class="text-[0.7rem] text-[#475569] leading-snug">重新上傳 index.html 至 GitHub 後，重新加入主畫面即可套用新圖示。</div>
                     </div>
                 </div>
@@ -1439,26 +1494,39 @@
         function buildCustomJournalIconSvgDataUrl() {
             const svgMarkup = `
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
-                    <defs>
-                        <linearGradient id="skyGrad" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#EFF6FF"/>
-                            <stop offset="55%" stop-color="#FAF8F5"/>
-                            <stop offset="100%" stop-color="#FFF7ED"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="180" height="180" rx="40" fill="url(#skyGrad)"/>
-                    <rect x="10" y="10" width="160" height="160" rx="32" stroke="#0F172A" stroke-width="5" stroke-dasharray="10 6" opacity="0.35"/>
-                    <circle cx="136" cy="44" r="20" fill="#F97316" stroke="#0F172A" stroke-width="4.5"/>
-                    <circle cx="136" cy="44" r="26" stroke="#F97316" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.7"/>
-                    <path d="M18 134L62 56C66 49 78 49 82 56L126 134C129 139 125 144 120 144H24C19 144 15 139 18 134Z" fill="#1D4ED8" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
-                    <path d="M62 56C66 49 78 49 82 56L94 78L83 72L72 82L61 72L50 78L62 56Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
-                    <path d="M126 42L120 96H132L126 42Z" fill="#F97316" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
-                    <path d="M115 96H137L143 136H109L115 96Z" fill="#FB923C" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
-                    <path d="M112 72H140" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M110 96H142" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
-                    <path d="M14 148C28 140 42 156 58 148C74 140 88 156 104 148C120 140 134 156 150 148C158 144 164 147 168 150" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
-                    <rect x="20" y="20" width="66" height="24" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
-                    <text x="53" y="36" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="13" font-weight="900">03/19-23</text>
+                    <rect width="180" height="180" rx="40" fill="#FFFDF9"/>
+                    <rect x="14" y="14" width="152" height="152" rx="28" fill="#FFFDF9" stroke="#0F172A" stroke-width="3.6"/>
+                    <rect x="24" y="24" width="132" height="106" rx="14" fill="#F4F8FF" stroke="#0F172A" stroke-width="3"/>
+
+                    <g fill="#0F172A" opacity="0.22">
+                        <rect x="30" y="29" width="7" height="5" rx="1.5"/>
+                        <rect x="44" y="29" width="7" height="5" rx="1.5"/>
+                        <rect x="58" y="29" width="7" height="5" rx="1.5"/>
+                        <rect x="72" y="29" width="7" height="5" rx="1.5"/>
+                        <rect x="86" y="29" width="7" height="5" rx="1.5"/>
+                        <rect x="100" y="29" width="7" height="5" rx="1.5"/>
+                        <rect x="114" y="29" width="7" height="5" rx="1.5"/>
+                        <rect x="128" y="29" width="7" height="5" rx="1.5"/>
+                        <rect x="142" y="29" width="7" height="5" rx="1.5"/>
+                    </g>
+
+                    <circle cx="52" cy="54" r="13" fill="#FF6B00" stroke="#0F172A" stroke-width="2.6"/>
+
+                    <path d="M28 122L64 68C66.5 64.5 72 64.5 74.5 68L108 122Z" fill="#0052B4" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M56 80L64 87L69 81L74 87L82 80L74.5 68C72 64.5 66.5 64.5 64 68L56 80Z" fill="#FFFDF9" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+
+                    <path d="M126 50L132 122H120L126 50Z" fill="#FF6B00" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
+                    <path d="M116 84H136" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M112 104H140" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M107 122L126 68L145 122" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <line x1="24" y1="122" x2="156" y2="122" stroke="#0F172A" stroke-width="3"/>
+
+                    <line x1="28" y1="142" x2="78" y2="142" stroke="#0052B4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+                    <line x1="28" y1="152" x2="66" y2="152" stroke="#0F172A" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+
+                    <rect x="92" y="135" width="60" height="22" rx="6" fill="#FFF7ED" stroke="#FF6B00" stroke-width="2.5"/>
+                    <text x="122" y="150" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="900" letter-spacing="0.4">0319–23</text>
                 </svg>
             `.trim();
             return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
@@ -2071,32 +2139,129 @@
         // ==========================================
         // 分頁 2：航班與設定渲染與操作
         // ==========================================
+        function parseFlightRouteCodes(airportText, fallbackCode) {
+            const match = String(airportText || '').match(/\b([A-Z]{3})\b/);
+            return match ? match[1] : fallbackCode;
+        }
+
+        function parseFlightTerminalText(airportText) {
+            const raw = String(airportText || '');
+            const termMatch = raw.match(/(第[一二三]航廈|T\d)/i);
+            const cleanName = raw
+                .replace(/桃園國際機場|成田國際機場/g, '')
+                .replace(/\b[A-Z]{3}\b/g, '')
+                .replace(/第一航廈|第二航廈|第三航廈/g, '')
+                .trim();
+            return {
+                terminal: termMatch ? termMatch[1] : '',
+                subLabel: cleanName || raw.trim()
+            };
+        }
+
+        function buildFlightCardMarkup(flight, direction) {
+            const isOut = direction === 'outbound';
+            const f = flight || {};
+            const depCode = parseFlightRouteCodes(f.depAirport, isOut ? 'TPE' : 'NRT');
+            const arrCode = parseFlightRouteCodes(f.arrAirport, isOut ? 'NRT' : 'TPE');
+
+            const headerBgCls = isOut
+                ? 'bg-[#EFF6FF]'
+                : 'bg-[#FFF7ED]';
+            const codePillCls = isOut
+                ? 'bg-[#0052B4] text-white border-[#0F172A]'
+                : 'bg-[#FF6B00] text-white border-[#0F172A]';
+            const depDotCls = isOut
+                ? 'bg-[#0052B4]'
+                : 'bg-[#FF6B00]';
+            const arrDotCls = isOut
+                ? 'bg-[#FF6B00]'
+                : 'bg-[#0052B4]';
+            const seatTip = isOut ? '左去選位 A（約 65 排）' : '右回選位 K';
+
+            const noteLines = String(f.note || '')
+                .split('｜')
+                .map((s) => s.trim())
+                .filter(Boolean);
+
+            return `
+                <div class="ticket-stub-card">
+                    <div class="ticket-stub-top ${headerBgCls}">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="font-hand text-[0.98rem] font-black px-2.5 py-0.5 rounded-md border-[1.8px] ${codePillCls}">${escapeHtml(f.code || (isOut ? 'JX800' : 'JX803'))}</span>
+                            <span class="text-[0.76rem] font-black text-[#0F172A] truncate">${escapeHtml(f.date || '')}</span>
+                        </div>
+                        <span class="font-hand text-[0.76rem] font-black px-2 py-0.5 rounded-full bg-white text-[#0F172A] border border-[#0F172A] shrink-0">${escapeHtml(depCode)} → ${escapeHtml(arrCode)}</span>
+                    </div>
+
+                    <div class="ticket-stub-body">
+                        <div class="space-y-2 relative">
+                            <div class="ticket-node-row">
+                                <span class="ticket-node-dot ${depDotCls}"></span>
+                                <div class="min-w-0 flex-1 flex items-baseline justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="text-[0.78rem] font-black text-[#0F172A] truncate">${escapeHtml(f.depAirport || '')}</div>
+                                        <div class="text-[0.68rem] font-bold text-[#64748B]">出發站點</div>
+                                    </div>
+                                    <span class="font-hand text-[1.06rem] font-black text-[#0052B4] shrink-0">${escapeHtml(f.depTime || '--:--')}</span>
+                                </div>
+                            </div>
+
+                            <div class="pl-5">
+                                <div class="border-l-2 border-dotted border-[#0F172A]/40 pl-2.5 py-0.5 text-[0.7rem] font-bold text-[#64748B]">
+                                    ${isOut ? '星宇航空直飛東京成田' : '星宇航空返抵桃園第一航廈'}
+                                </div>
+                            </div>
+
+                            <div class="ticket-node-row">
+                                <span class="ticket-node-dot ${arrDotCls}"></span>
+                                <div class="min-w-0 flex-1 flex items-baseline justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="text-[0.78rem] font-black text-[#0F172A] truncate">${escapeHtml(f.arrAirport || '')}</div>
+                                        <div class="text-[0.68rem] font-bold text-[#64748B]">抵達站點</div>
+                                    </div>
+                                    <span class="font-hand text-[1.06rem] font-black text-[#FF6B00] shrink-0">${escapeHtml(f.arrTime || '--:--')}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ticket-quick-grid">
+                            <div class="ticket-quick-cell">
+                                <div class="text-[0.66rem] font-bold text-[#64748B]">🗻 富士山選位</div>
+                                <div class="text-[0.74rem] font-black text-[#0F172A] mt-0.5">${escapeHtml(seatTip)}</div>
+                            </div>
+                            <div class="ticket-quick-cell">
+                                <div class="text-[0.66rem] font-bold text-[#64748B]">🧳 行李限制</div>
+                                <div class="text-[0.74rem] font-black text-[#0052B4] mt-0.5">23kg 託運 / 7kg 隨身</div>
+                            </div>
+                        </div>
+
+                        ${noteLines.length ? `
+                            <div class="bg-[#FAF8F5] rounded-lg p-2 border border-[#0F172A]/20 space-y-1">
+                                ${noteLines.map((line) => `
+                                    <div class="text-[0.72rem] leading-snug text-[#334155] flex items-start gap-1.5">
+                                        <span class="text-[#FF6B00] font-black shrink-0">▸</span>
+                                        <span class="min-w-0 flex-1">${escapeHtml(line)}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
         function renderFlightTab() {
             const out = appState.outboundFlight;
             const inn = appState.inboundFlight;
 
             const outEl = document.getElementById('outbound-card-content');
             if (outEl) {
-                outEl.innerHTML = `
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-hand text-[0.98rem] font-black text-[#1D4ED8]">${escapeHtml(out.code)}</span>
-                        <span class="text-[0.76rem] font-bold text-[#475569]">${escapeHtml(out.date)}</span>
-                    </div>
-                    <div class="text-[0.84rem] font-black text-[#0F172A] leading-snug">${escapeHtml(out.depAirport)}（${escapeHtml(out.depTime)}）→ ${escapeHtml(out.arrAirport)}（${escapeHtml(out.arrTime)}）</div>
-                    ${out.note ? `<div class="text-[0.72rem] leading-relaxed text-[#334155] bg-[#FAF8F5] rounded-lg p-2 border border-dashed border-[#0F172A]/20">${escapeHtml(out.note)}</div>` : ''}
-                `;
+                outEl.innerHTML = buildFlightCardMarkup(out, 'outbound');
             }
 
             const innEl = document.getElementById('inbound-card-content');
             if (innEl) {
-                innEl.innerHTML = `
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-hand text-[0.98rem] font-black text-[#EA580C]">${escapeHtml(inn.code)}</span>
-                        <span class="text-[0.76rem] font-bold text-[#475569]">${escapeHtml(inn.date)}</span>
-                    </div>
-                    <div class="text-[0.84rem] font-black text-[#0F172A] leading-snug">${escapeHtml(inn.depAirport)}（${escapeHtml(inn.depTime)}）→ ${escapeHtml(inn.arrAirport)}（${escapeHtml(inn.arrTime)}）</div>
-                    ${inn.note ? `<div class="text-[0.72rem] leading-relaxed text-[#334155] bg-[#FAF8F5] rounded-lg p-2 border border-dashed border-[#0F172A]/20">${escapeHtml(inn.note)}</div>` : ''}
-                `;
+                innEl.innerHTML = buildFlightCardMarkup(inn, 'inbound');
             }
 
             const travelersEl = document.getElementById('travelers-list');
