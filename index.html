@@ -447,7 +447,10 @@
                 <div class="sketch-box collage-frame-orange bg-[#FFF7ED] p-3 relative w-full">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                         <span class="bg-[#F97316] text-white border border-[#0F172A] rounded-full px-2.5 py-0.5 text-[0.72rem] font-black">📌 備選清單 OTHER</span>
-                        <span class="text-[0.74rem] font-hand font-black text-[#EA580C]">BACKUP SPOTS</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="text-[0.72rem] font-hand font-black text-[#EA580C]">BACKUP SPOTS</span>
+                            <button type="button" onclick="openBackupItemModal()" class="sketch-btn bg-white text-[#EA580C] px-2 py-0.5 text-[0.7rem] font-black min-h-[28px]">＋ 新增</button>
+                        </div>
                     </div>
                     <div id="backup-spots-content" class="space-y-2 mt-1 text-[0.76rem]"></div>
                 </div>
@@ -810,6 +813,98 @@
     </div>
 
     <!-- ========================================== -->
+    <!-- 彈窗 3B：新增 / 編輯備選清單項目             -->
+    <!-- ========================================== -->
+    <div id="modal-backup-item" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="backup-item-modal-title" onclick="if(event.target===this)closeModal('modal-backup-item')">
+        <div class="modal-card space-y-2.5">
+            <div class="flex items-center justify-between">
+                <h3 id="backup-item-modal-title" class="text-[0.94rem] font-black text-[#0F172A]">＋ 新增備選清單項目</h3>
+                <button type="button" onclick="closeModal('modal-backup-item')" class="sketch-btn bg-white px-2 py-0.5 text-[0.78rem] font-black">✕</button>
+            </div>
+            <input type="hidden" id="backup-item-edit-id">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">分類 / 標籤</label>
+                    <input type="text" id="backup-item-group" class="sketch-input" list="backup-group-presets" placeholder="例如：🥩 壽喜燒候選">
+                    <datalist id="backup-group-presets">
+                        <option value="🏨 飯店資訊">
+                        <option value="🥩 壽喜燒候選">
+                        <option value="🥞 法式吐司候選">
+                        <option value="🍰 甜點咖啡候選">
+                        <option value="🛍️ 逛街選物候選">
+                    </datalist>
+                </div>
+                <div>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">建議時段 / 參考天數</label>
+                    <input type="text" id="backup-item-suggested" class="sketch-input" placeholder="例如：D3 18:30 或 午晚餐">
+                </div>
+            </div>
+            <div>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">地點 / 店家名稱</label>
+                <input type="text" id="backup-item-location" class="sketch-input" placeholder="例如：Sukiyaki Juniten · Chiyoda City, Tokyo">
+            </div>
+            <div>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">Google 地圖搜尋關鍵字（選填）</label>
+                <input type="text" id="backup-item-map-query" class="sketch-input" placeholder="留空則自動依地點或備註帶入">
+            </div>
+            <div>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">詳細內容 / 候選說明</label>
+                <textarea id="backup-item-detail" rows="3" class="sketch-input" placeholder="填寫營業時間、候選店家清單或入住退房提醒..."></textarea>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeModal('modal-backup-item')" class="sketch-btn flex-1 bg-white py-1.5 text-[0.78rem] font-bold">取消</button>
+                <button type="button" onclick="saveBackupItem()" class="sketch-btn flex-1 bg-[#F97316] text-white py-1.5 text-[0.78rem] font-black">儲存備選</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 彈窗 3C：將備選清單項目轉入指定日期行程     -->
+    <!-- ========================================== -->
+    <div id="modal-promote-backup" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="promote-backup-title" onclick="if(event.target===this)closeModal('modal-promote-backup')">
+        <div class="modal-card space-y-2.5">
+            <div class="flex items-center justify-between">
+                <h3 id="promote-backup-title" class="text-[0.94rem] font-black text-[#0F172A]">🗓️ 轉入每日行程</h3>
+                <button type="button" onclick="closeModal('modal-promote-backup')" class="sketch-btn bg-white px-2 py-0.5 text-[0.78rem] font-black">✕</button>
+            </div>
+            <input type="hidden" id="promote-backup-id">
+            <p id="promote-backup-preview" class="text-[0.76rem] font-bold text-[#334155] bg-white border border-[#0F172A]/25 rounded-lg p-2"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">加入日期（D1–D5）</label>
+                    <select id="promote-target-day" class="sketch-input"></select>
+                </div>
+                <div>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">安排時間</label>
+                    <input type="text" id="promote-target-time" class="sketch-input font-hand font-bold" placeholder="18:30">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">行程類型</label>
+                    <select id="promote-target-transport" class="sketch-input">
+                        <option value="food">🍽️ 美食/咖啡</option>
+                        <option value="walk">🚶 景點/散步</option>
+                        <option value="shopping">🛍️ 逛街/伴手禮</option>
+                        <option value="train">🚆 電車/鐵道</option>
+                        <option value="bus">🚌 高速巴士</option>
+                        <option value="flight">✈️ 航班/接送</option>
+                        <option value="bike">🚲 腳踏車</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">行程標題</label>
+                    <input type="text" id="promote-target-title" class="sketch-input" placeholder="行程名稱">
+                </div>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeModal('modal-promote-backup')" class="sketch-btn flex-1 bg-white py-1.5 text-[0.78rem] font-bold">取消</button>
+                <button type="button" onclick="confirmPromoteBackupItem()" class="sketch-btn flex-1 bg-[#1D4ED8] text-white py-1.5 text-[0.78rem] font-black">確認加入行程</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
     <!-- 彈窗 4：編輯去程 / 回程航班                   -->
     <!-- ========================================== -->
     <div id="modal-flight" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-flight')">
@@ -978,18 +1073,42 @@
 
         const BACKUP_OTHER_SPOTS = [
             {
+                id: 'bspot-1',
                 group: '🏨 飯店資訊',
+                suggested: '入住 15:00～翌日 12:00 / 退房 07:00～10:00',
+                location: 'HOTEL ON＼OFF · Chuo City, Tokyo',
+                mapQuery: 'HOTEL ON OFF Tokyo Chuo City Shintomi 2-3-7',
                 detail: '入住 15:00～翌日 12:00｜退房 07:00～10:00｜地址：日本〒104-0041 Tokyo, Chuo City, Shintomi, 2 Chome−3−7 波崎ビル（HOTEL ON＼OFF）'
             },
             {
+                id: 'bspot-2',
                 group: '🥩 壽喜燒候選',
+                suggested: '午餐 / 晚餐彈性備選',
+                location: 'Sukiyaki Juniten · Chiyoda City, Tokyo',
+                mapQuery: 'Sukiyaki Juniten Tokyo',
                 detail: 'Sukiyaki Juniten · Chiyoda City, Tokyo ／ 日山 · Chuo City, Tokyo'
             },
             {
+                id: 'bspot-3',
                 group: '🥞 法式吐司候選',
+                suggested: '早餐 / 下午茶備選',
+                location: 'PREMIER MAI · Shibuya, Tokyo',
+                mapQuery: 'PREMIER MAI Shibuya Tokyo',
                 detail: 'PREMIER MAI · Shibuya, Tokyo'
             }
         ];
+
+        function normalizeBackupSpots(rawList) {
+            const source = Array.isArray(rawList) && rawList.length ? rawList : BACKUP_OTHER_SPOTS;
+            return source.map((entry, idx) => ({
+                id: (entry && entry.id) ? String(entry.id) : `bspot-${idx + 1}`,
+                group: (entry && entry.group) ? String(entry.group) : '📌 備選項目',
+                suggested: (entry && entry.suggested) ? String(entry.suggested) : '',
+                location: (entry && entry.location) ? String(entry.location) : '',
+                mapQuery: (entry && entry.mapQuery) ? String(entry.mapQuery) : '',
+                detail: (entry && entry.detail) ? String(entry.detail) : ''
+            }));
+        }
 
         function createDefaultState() {
             const nowIso = new Date().toISOString();
@@ -1002,6 +1121,7 @@
                 tripDates: '03/19 (五) - 03/23 (二)',
                 exchangeRate: 0.215,
                 travelers: ['我', '旅伴A'],
+                backupSpots: normalizeBackupSpots(BACKUP_OTHER_SPOTS),
                 outboundFlight: {
                     code: 'JX800',
                     date: '03/19 (五)',
@@ -1839,6 +1959,7 @@
                 updatedAt: raw.updatedAt || base.updatedAt,
                 exchangeRate: Number(raw.exchangeRate) > 0 ? Number(raw.exchangeRate) : base.exchangeRate,
                 travelers: Array.isArray(raw.travelers) && raw.travelers.length ? raw.travelers : base.travelers,
+                backupSpots: normalizeBackupSpots(raw.backupSpots),
                 outboundFlight: { ...base.outboundFlight, ...(raw.outboundFlight || {}) },
                 inboundFlight: { ...base.inboundFlight, ...(raw.inboundFlight || {}) },
                 days: Array.isArray(raw.days) && raw.days.length === 5
@@ -2192,13 +2313,192 @@
 
             const backupEl = document.getElementById('backup-spots-content');
             if (backupEl) {
-                backupEl.innerHTML = BACKUP_OTHER_SPOTS.map((spot) => `
-                    <div class="bg-white/90 border border-[#0F172A]/30 rounded-lg p-2.5 space-y-1">
-                        <div class="font-black text-[0.78rem] text-[#0F172A]">${escapeHtml(spot.group)}</div>
-                        <div class="text-[0.72rem] text-[#334155] leading-relaxed">${escapeHtml(spot.detail)}</div>
-                    </div>
-                `).join('');
+                const spots = normalizeBackupSpots(appState.backupSpots);
+                if (!spots.length) {
+                    backupEl.innerHTML = `
+                        <div class="bg-white/90 border border-dashed border-[#0F172A]/35 rounded-lg p-3 text-center text-[0.74rem] font-bold text-[#475569]">
+                            目前沒有備選清單項目，點右上角「＋ 新增」即可加入候選店家或提醒。
+                        </div>
+                    `;
+                } else {
+                    backupEl.innerHTML = spots.map((spot, idx) => {
+                        const isFirst = idx === 0;
+                        const isLast = idx === spots.length - 1;
+                        const mapQueryTarget = spot.mapQuery || spot.location || spot.detail || spot.group;
+                        const spotMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQueryTarget)}`;
+                        const safeDetailHtml = escapeHtml(spot.detail || '').replace(/\n/g, '<br>');
+
+                        return `
+                            <div class="bg-white/95 border-[1.5px] border-[#0F172A]/45 rounded-lg p-2.5 space-y-1.5" data-backup-id="${escapeHtml(spot.id)}">
+                                <div class="flex items-start justify-between gap-1.5">
+                                    <div class="min-w-0 flex-1 flex items-center gap-1.5 flex-wrap">
+                                        <span class="font-black text-[0.8rem] text-[#0F172A]">${escapeHtml(spot.group)}</span>
+                                        ${spot.suggested ? `<span class="text-[0.68rem] font-bold px-2 py-0.5 rounded-full bg-[#FFF7ED] text-[#EA580C] border border-[#0F172A]/30">${escapeHtml(spot.suggested)}</span>` : ''}
+                                    </div>
+                                    <div class="flex items-center gap-1 shrink-0">
+                                        <button type="button" data-backup-action="move-up" data-backup-id="${escapeHtml(spot.id)}" aria-label="上移備選項目" title="上移" ${isFirst ? 'disabled' : ''} class="sketch-btn bg-[#FAF8F5] text-[#0F172A] w-7 h-7 min-w-[28px] min-h-[28px] p-0 inline-flex items-center justify-center text-[0.7rem] font-black ${isFirst ? 'opacity-35 cursor-not-allowed' : ''}">↑</button>
+                                        <button type="button" data-backup-action="move-down" data-backup-id="${escapeHtml(spot.id)}" aria-label="下移備選項目" title="下移" ${isLast ? 'disabled' : ''} class="sketch-btn bg-[#FAF8F5] text-[#0F172A] w-7 h-7 min-w-[28px] min-h-[28px] p-0 inline-flex items-center justify-center text-[0.7rem] font-black ${isLast ? 'opacity-35 cursor-not-allowed' : ''}">↓</button>
+                                        <button type="button" data-backup-action="edit" data-backup-id="${escapeHtml(spot.id)}" aria-label="編輯備選項目" class="sketch-btn bg-[#EFF6FF] text-[#1D4ED8] px-2 py-0.5 text-[0.7rem] font-black min-h-[28px]">編輯</button>
+                                        <button type="button" data-backup-action="delete" data-backup-id="${escapeHtml(spot.id)}" aria-label="刪除備選項目" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] w-7 h-7 min-w-[28px] min-h-[28px] p-0 inline-flex items-center justify-center text-[0.72rem] font-black">✕</button>
+                                    </div>
+                                </div>
+
+                                ${spot.location ? `<div class="text-[0.72rem] font-bold text-[#1D4ED8] leading-snug">📍 ${escapeHtml(spot.location)}</div>` : ''}
+                                ${safeDetailHtml ? `<div class="text-[0.72rem] text-[#334155] leading-relaxed">${safeDetailHtml}</div>` : ''}
+
+                                <div class="flex items-center justify-end gap-1.5 pt-0.5">
+                                    <button type="button" data-backup-action="promote" data-backup-id="${escapeHtml(spot.id)}" class="sketch-btn bg-[#1D4ED8] text-white px-2 py-0.5 text-[0.7rem] font-black min-h-[28px]">🗓️ 轉入行程</button>
+                                    <a href="${escapeHtml(spotMapsUrl)}" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 地圖" title="開啟 Google 地圖" class="sketch-btn bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] w-7 h-7 min-w-[28px] min-h-[28px] p-0 inline-flex items-center justify-center no-underline">
+                                        <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 21s-6-5.35-6-11a6 6 0 0 1 12 0c0 5.65-6 11-6 11z"/>
+                                            <circle cx="12" cy="10" r="2.2"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
             }
+        }
+
+        function openBackupItemModal(spotId = '') {
+            appState.backupSpots = normalizeBackupSpots(appState.backupSpots);
+            const found = spotId ? appState.backupSpots.find((s) => s.id === spotId) : null;
+            const modalEl = document.getElementById('modal-backup-item');
+            if (!modalEl) return;
+
+            modalEl.removeAttribute('hidden');
+            modalEl.style.display = '';
+
+            document.getElementById('backup-item-modal-title').textContent = found ? '✏️ 編輯備選清單項目' : '＋ 新增備選清單項目';
+            document.getElementById('backup-item-edit-id').value = found ? found.id : '';
+            document.getElementById('backup-item-group').value = found ? found.group : '📌 備選項目';
+            document.getElementById('backup-item-suggested').value = found ? found.suggested : '';
+            document.getElementById('backup-item-location').value = found ? found.location : '';
+            document.getElementById('backup-item-map-query').value = found ? found.mapQuery : '';
+            document.getElementById('backup-item-detail').value = found ? found.detail : '';
+
+            modalEl.classList.add('active');
+            try {
+                const focusTarget = document.getElementById('backup-item-group');
+                if (focusTarget && typeof focusTarget.focus === 'function') {
+                    focusTarget.focus({ preventScroll: true });
+                }
+            } catch (_) {}
+        }
+
+        function saveBackupItem() {
+            appState.backupSpots = normalizeBackupSpots(appState.backupSpots);
+            const editId = document.getElementById('backup-item-edit-id').value;
+            const groupVal = document.getElementById('backup-item-group').value.trim();
+            const suggestedVal = document.getElementById('backup-item-suggested').value.trim();
+            const locationVal = document.getElementById('backup-item-location').value.trim();
+            const mapQueryVal = document.getElementById('backup-item-map-query').value.trim();
+            const detailVal = document.getElementById('backup-item-detail').value.trim();
+
+            if (!groupVal && !locationVal && !detailVal) {
+                showToast('請至少填寫分類、地點或內容');
+                return;
+            }
+
+            const payload = {
+                id: editId || `bspot-${Date.now()}`,
+                group: groupVal || '📌 備選項目',
+                suggested: suggestedVal,
+                location: locationVal,
+                mapQuery: mapQueryVal,
+                detail: detailVal
+            };
+
+            if (editId) {
+                const idx = appState.backupSpots.findIndex((s) => s.id === editId);
+                if (idx >= 0) appState.backupSpots[idx] = payload;
+                else appState.backupSpots.push(payload);
+            } else {
+                appState.backupSpots.push(payload);
+            }
+
+            closeModal('modal-backup-item');
+            persistState(true, editId ? '已更新備選清單項目' : '已新增備選清單項目');
+            renderItineraryTab();
+        }
+
+        function deleteBackupItem(spotId) {
+            appState.backupSpots = normalizeBackupSpots(appState.backupSpots).filter((s) => s.id !== spotId);
+            persistState(true, '已刪除備選項目');
+            renderItineraryTab();
+        }
+
+        function moveBackupItem(spotId, delta) {
+            const list = normalizeBackupSpots(appState.backupSpots);
+            const idx = list.findIndex((s) => s.id === spotId);
+            if (idx < 0) return;
+            const nextIdx = idx + delta;
+            if (nextIdx < 0 || nextIdx >= list.length) return;
+            const [moved] = list.splice(idx, 1);
+            list.splice(nextIdx, 0, moved);
+            appState.backupSpots = list;
+            persistState(true, delta < 0 ? '已上移備選項目' : '已下移備選項目');
+            renderItineraryTab();
+        }
+
+        function openPromoteBackupModal(spotId) {
+            const list = normalizeBackupSpots(appState.backupSpots);
+            const spot = list.find((s) => s.id === spotId);
+            const modalEl = document.getElementById('modal-promote-backup');
+            if (!spot || !modalEl) return;
+
+            modalEl.removeAttribute('hidden');
+            modalEl.style.display = '';
+
+            document.getElementById('promote-backup-id').value = spot.id;
+            document.getElementById('promote-backup-preview').textContent =
+                `${spot.group}${spot.location ? ` · ${spot.location}` : ''}${spot.detail ? ` — ${spot.detail}` : ''}`;
+
+            const daySelect = document.getElementById('promote-target-day');
+            daySelect.innerHTML = DAY_META.map((m, idx) => (
+                `<option value="${idx}" ${idx === currentDayIndex ? 'selected' : ''}>D${idx + 1} ${escapeHtml(m.shortDate)} (${escapeHtml(m.weekday)}) · ${escapeHtml(m.theme)}</option>`
+            )).join('');
+
+            const suggestedTimeMatch = String(spot.suggested || '').match(/\b([01]?\d|2[0-3]):[0-5]\d\b/);
+            document.getElementById('promote-target-time').value = suggestedTimeMatch ? suggestedTimeMatch[0] : '15:00';
+            document.getElementById('promote-target-transport').value = spot.group.includes('逛街') ? 'shopping' : (spot.group.includes('飯店') ? 'walk' : 'food');
+            document.getElementById('promote-target-title').value = spot.location
+                ? `${spot.group.replace(/^[^\s]+\s*/, '')}：${spot.location.split('·')[0].trim()}`
+                : spot.group;
+
+            modalEl.classList.add('active');
+        }
+
+        function confirmPromoteBackupItem() {
+            const spotId = document.getElementById('promote-backup-id').value;
+            const list = normalizeBackupSpots(appState.backupSpots);
+            const spot = list.find((s) => s.id === spotId);
+            if (!spot) return;
+
+            const targetDayIdx = parseInt(document.getElementById('promote-target-day').value, 10);
+            const safeDayIdx = Number.isInteger(targetDayIdx) && appState.days[targetDayIdx] ? targetDayIdx : currentDayIndex;
+            const timeVal = document.getElementById('promote-target-time').value.trim() || '15:00';
+            const transportVal = document.getElementById('promote-target-transport').value || 'food';
+            const titleVal = document.getElementById('promote-target-title').value.trim() || spot.group;
+
+            appState.days[safeDayIdx].items.push({
+                id: `d${safeDayIdx + 1}-${Date.now()}`,
+                time: timeVal,
+                title: titleVal,
+                location: spot.location || '',
+                duration: spot.suggested || '',
+                transport: transportVal,
+                transitNote: spot.suggested ? `由備選清單轉入（${spot.suggested}）` : '由備選清單轉入',
+                mapQuery: spot.mapQuery || '',
+                note: spot.detail || ''
+            });
+
+            currentDayIndex = safeDayIdx;
+            closeModal('modal-promote-backup');
+            persistState(true, `已加入 D${safeDayIdx + 1} 行程`);
+            renderItineraryTab();
         }
 
         function openBannerTitleModal() {
@@ -2951,6 +3251,30 @@
                         moveItineraryItem(stopId, -1, dayIdx);
                     } else if (action === 'move-down') {
                         moveItineraryItem(stopId, 1, dayIdx);
+                    }
+                });
+            }
+
+            const backupSpotsEl = document.getElementById('backup-spots-content');
+            if (backupSpotsEl) {
+                backupSpotsEl.addEventListener('click', (event) => {
+                    const bBtn = event.target.closest('button[data-backup-action]');
+                    if (!bBtn || bBtn.disabled || !backupSpotsEl.contains(bBtn)) return;
+
+                    event.stopPropagation();
+                    const bAction = bBtn.getAttribute('data-backup-action');
+                    const spotId = bBtn.getAttribute('data-backup-id') || '';
+
+                    if (bAction === 'edit') {
+                        openBackupItemModal(spotId);
+                    } else if (bAction === 'delete') {
+                        deleteBackupItem(spotId);
+                    } else if (bAction === 'move-up') {
+                        moveBackupItem(spotId, -1);
+                    } else if (bAction === 'move-down') {
+                        moveBackupItem(spotId, 1);
+                    } else if (bAction === 'promote') {
+                        openPromoteBackupModal(spotId);
                     }
                 });
             }
