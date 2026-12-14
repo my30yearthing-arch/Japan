@@ -547,12 +547,24 @@
                 </div>
 
                 <!-- 主畫面 App 圖示預覽卡片 -->
-                <div class="bg-[#FAF8F5] border-[1.8px] border-[#0F172A] rounded-xl p-2.5 flex items-center gap-3">
-                    <img id="pwa-icon-preview-img" src="" alt="主畫面 App 圖示預覽" class="w-14 h-14 rounded-2xl border-2 border-[#0F172A] shadow-[2px_2px_0px_#0F172A] shrink-0 bg-[#FFFDF9] object-cover">
-                    <div class="min-w-0 flex-1 space-y-0.5">
-                        <div class="text-[0.8rem] font-black text-[#0F172A]">主畫面加入圖示預覽</div>
-                        <div class="text-[0.72rem] font-bold text-[#0052B4]">復古明信片底片框・富士山與東京鐵塔印章</div>
-                        <div class="text-[0.7rem] text-[#475569] leading-snug">重新上傳 index.html 至 GitHub 後，重新加入主畫面即可套用新圖示。</div>
+                <div class="bg-[#FAF8F5] border-[1.8px] border-[#0F172A] rounded-xl p-2.5 space-y-2.5">
+                    <div class="flex items-center gap-3">
+                        <img id="pwa-icon-preview-img" src="" alt="主畫面 App 圖示預覽" class="w-14 h-14 rounded-2xl border-2 border-[#0F172A] shadow-[2px_2px_0px_#0F172A] shrink-0 bg-[#FFFDF9] object-cover">
+                        <div class="min-w-0 flex-1 space-y-0.5">
+                            <div class="text-[0.8rem] font-black text-[#0F172A]">文青手繪主畫面圖示</div>
+                            <div class="text-[0.72rem] font-bold text-[#0052B4]">東京鐵塔＋富士山・純插畫無文字無縫線</div>
+                            <div class="text-[0.7rem] text-[#475569] leading-snug">重新上傳 index.html 至 GitHub 後，重新加入主畫面即可套用新圖示。</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-dashed border-[#0F172A]/20">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="setIconPreviewScale('home')" id="icon-zoom-home-btn" class="sketch-btn bg-[#1D4ED8] text-white px-2 py-0.5 text-[0.7rem] font-black min-h-[28px]">手機桌面大小</button>
+                            <button type="button" onclick="setIconPreviewScale('zoom')" id="icon-zoom-detail-btn" class="sketch-btn bg-white text-[#0F172A] px-2 py-0.5 text-[0.7rem] font-bold min-h-[28px]">放大檢視</button>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="downloadJournalIconSvg()" class="sketch-btn bg-[#EFF6FF] text-[#1D4ED8] px-2 py-0.5 text-[0.7rem] font-black min-h-[28px]">下載 SVG</button>
+                            <button type="button" onclick="downloadJournalIconPng()" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] px-2 py-0.5 text-[0.7rem] font-black min-h-[28px]">下載 PNG</button>
+                        </div>
                     </div>
                 </div>
 
@@ -682,6 +694,63 @@
             <div class="flex items-center justify-between">
                 <h3 class="text-[0.94rem] font-black text-[#0F172A]">✏️ 編輯手帳橫幅標題</h3>
                 <button type="button" onclick="closeModal('modal-banner-title')" class="sketch-btn bg-white px-2 py-0.5 text-[0.78rem] font-black">✕</button>
+            </div>
+            <div>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">旅遊主標題</label>
+                <input type="text" id="input-banner-title" class="sketch-input" placeholder="例如：日本東京五日遊 🗼">
+            </div>
+            <div>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">副標題 / 路線摘要</label>
+                <input type="text" id="input-banner-subtitle" class="sketch-input" placeholder="例如：手寫稿＋五日完整行程">
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeModal('modal-banner-title')" class="sketch-btn flex-1 bg-white py-1.5 text-[0.78rem] font-bold">取消</button>
+                <button type="button" onclick="saveBannerTitle()" class="sketch-btn flex-1 bg-[#1D4ED8] text-white py-1.5 text-[0.78rem] font-black">儲存標題</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 彈窗 2：新增 / 編輯行程站點                  -->
+    <!-- ========================================== -->
+    <div id="modal-itinerary" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="itinerary-modal-title" onclick="if(event.target===this)closeModal('modal-itinerary')">
+        <div class="modal-card space-y-2.5">
+            <div class="flex items-center justify-between">
+                <h3 id="itinerary-modal-title" class="text-[0.94rem] font-black text-[#0F172A]">＋ 新增行程站點</h3>
+                <button type="button" onclick="closeModal('modal-itinerary')" class="sketch-btn bg-white px-2 py-0.5 text-[0.78rem] font-black">✕</button>
+            </div>
+            <input type="hidden" id="itin-edit-id">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">時間（例如 09:30）</label>
+                    <input type="text" id="itin-time" class="sketch-input font-hand font-bold" placeholder="09:30">
+                </div>
+                <div>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">行程類型</label>
+                    <select id="itin-transport" class="sketch-input">
+                        <option value="walk">🚶 景點/散步</option>
+                        <option value="food">🍽️ 美食/咖啡</option>
+                        <option value="shopping">🛍️ 逛街/伴手禮</option>
+                        <option value="train">🚆 電車/鐵道</option>
+                        <option value="bus">🚌 高速巴士</option>
+                        <option value="flight">✈️ 航班/接送</option>
+                        <option value="bike">🚲 腳踏車</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">行程 / 景點名稱</label>
+                <input type="text" id="itin-title" class="sketch-input" placeholder="例如：銀座逛街 / 河口湖租腳踏車">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">地點 / 路線</label>
+                    <input type="text" id="itin-location" class="sketch-input" placeholder="例如：Ginza · Chuo City, Tokyo">
+                </div>
+                <div>
+                    <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">停留 / 車程時長</label>
+                    <input type="text" id="itin-duration" class="sketch-input" placeholder="例如：約 90 分鐘">
+                </div>
             </div>
             <div>
                 <label class="block text-[0.76rem] font-bold text-[#475569] mb-1">交通 / 班次 / 訂位提醒</label>
@@ -1491,45 +1560,135 @@
         // ==========================================
         // PWA Manifest、Apple Touch Icon 與 Service Worker 安全註冊
         // ==========================================
-        function buildCustomJournalIconSvgDataUrl() {
-            const svgMarkup = `
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
-                    <rect width="180" height="180" rx="40" fill="#FFFDF9"/>
-                    <rect x="14" y="14" width="152" height="152" rx="28" fill="#FFFDF9" stroke="#0F172A" stroke-width="3.6"/>
-                    <rect x="24" y="24" width="132" height="106" rx="14" fill="#F4F8FF" stroke="#0F172A" stroke-width="3"/>
+        function buildLiteraryHanddrawnIconSvgMarkup() {
+            return `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+                    <!-- 文青羊皮紙底色與柔和藍橘暈染 -->
+                    <rect width="512" height="512" rx="112" fill="#FFFDF9"/>
+                    <ellipse cx="196" cy="224" rx="142" ry="98" fill="#EFF6FF" opacity="0.85"/>
+                    <ellipse cx="352" cy="204" rx="108" ry="92" fill="#FFF7ED" opacity="0.85"/>
 
-                    <g fill="#0F172A" opacity="0.22">
-                        <rect x="30" y="29" width="7" height="5" rx="1.5"/>
-                        <rect x="44" y="29" width="7" height="5" rx="1.5"/>
-                        <rect x="58" y="29" width="7" height="5" rx="1.5"/>
-                        <rect x="72" y="29" width="7" height="5" rx="1.5"/>
-                        <rect x="86" y="29" width="7" height="5" rx="1.5"/>
-                        <rect x="100" y="29" width="7" height="5" rx="1.5"/>
-                        <rect x="114" y="29" width="7" height="5" rx="1.5"/>
-                        <rect x="128" y="29" width="7" height="5" rx="1.5"/>
-                        <rect x="142" y="29" width="7" height="5" rx="1.5"/>
-                    </g>
+                    <!-- 手帳書頁外框 -->
+                    <rect x="42" y="42" width="428" height="428" rx="64" fill="#FFFDF9" stroke="#0F172A" stroke-width="8"/>
 
-                    <circle cx="52" cy="54" r="13" fill="#FF6B00" stroke="#0F172A" stroke-width="2.6"/>
+                    <!-- 上方手繪筆觸與星芒點綴（純圖形，不含文字或縫線） -->
+                    <line x1="122" y1="96" x2="212" y2="96" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="122" y1="114" x2="176" y2="114" stroke="#0052B4" stroke-width="3.8" stroke-linecap="round"/>
+                    <path d="M238 88L241 97L250 100L241 103L238 112L235 103L226 100L235 97L238 88Z" fill="#FF6B00" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="384" cy="102" r="20" fill="#FF6B00" opacity="0.18" stroke="#FF6B00" stroke-width="3.5"/>
+                    <path d="M384 82L387 95L400 98L387 101L384 114L381 101L368 98L381 95L384 82Z" fill="#FF6B00" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round"/>
 
-                    <path d="M28 122L64 68C66.5 64.5 72 64.5 74.5 68L108 122Z" fill="#0052B4" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
-                    <path d="M56 80L64 87L69 81L74 87L82 80L74.5 68C72 64.5 66.5 64.5 64 68L56 80Z" fill="#FFFDF9" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+                    <!-- 文青手繪雲朵線條 -->
+                    <path d="M126 168H176C183 168 188 163 188 156C188 150 183 145 177 145C175 135 166 128 155 128C144 128 135 136 134 146C127 147 122 152 122 158C122 164 124 168 126 168Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.2" stroke-linejoin="round"/>
+                    <path d="M276 158H314C320 158 324 154 324 148C324 143 320 139 315 139C313 131 305 126 296 126C287 126 280 132 279 140C273 141 269 146 269 151C269 155 272 158 276 158Z" fill="#FFF7ED" stroke="#0052B4" stroke-width="4" stroke-linejoin="round"/>
 
-                    <path d="M126 50L132 122H120L126 50Z" fill="#FF6B00" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
-                    <path d="M116 84H136" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round"/>
-                    <path d="M112 104H140" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round"/>
-                    <path d="M107 122L126 68L145 122" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- 左側主角：鈷藍手繪富士山與積雪山稜 -->
+                    <path d="M110 352L202 186C208 176 222 176 228 186L320 352H110Z" fill="#0052B4" stroke="#0F172A" stroke-width="6.5" stroke-linejoin="round"/>
+                    <path d="M180 224L197 242L212 224L225 243L244 224L228 186C222 176 208 176 202 186L180 224Z" fill="#FFFDF9" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+                    <!-- 富士山山稜與雲霧手繪筆觸 -->
+                    <path d="M154 292C172 287 188 293 204 287" stroke="#93C5FD" stroke-width="3.6" stroke-linecap="round" opacity="0.75"/>
+                    <path d="M234 292C252 287 268 293 286 287" stroke="#93C5FD" stroke-width="3.6" stroke-linecap="round" opacity="0.75"/>
 
-                    <line x1="24" y1="122" x2="156" y2="122" stroke="#0F172A" stroke-width="3"/>
+                    <!-- 右側主角：活力橘手繪東京鐵塔 -->
+                    <line x1="368" y1="138" x2="368" y2="176" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="361" y="152" width="14" height="8" rx="2" fill="#FF6B00" stroke="#0F172A" stroke-width="3.2"/>
+                    <!-- 鐵塔塔身 -->
+                    <path d="M357 176H379L402 352H334L357 176Z" fill="#FF6B00" stroke="#0F172A" stroke-width="6.2" stroke-linejoin="round"/>
+                    <!-- 第一瞭望台與第二瞭望台 -->
+                    <rect x="348" y="222" width="40" height="12" rx="3" fill="#FFFDF9" stroke="#0F172A" stroke-width="4"/>
+                    <rect x="338" y="282" width="60" height="14" rx="4" fill="#FFFDF9" stroke="#0F172A" stroke-width="4.2"/>
+                    <!-- 鐵塔交叉桁架線條 -->
+                    <path d="M352 234L390 282M384 234L345 282M341 296L397 352M395 296L339 352" stroke="#0F172A" stroke-width="3.8" stroke-linecap="round"/>
 
-                    <line x1="28" y1="142" x2="78" y2="142" stroke="#0052B4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4"/>
-                    <line x1="28" y1="152" x2="66" y2="152" stroke="#0F172A" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                    <!-- 前景手繪山丘與地平線 -->
+                    <path d="M84 352C146 338 226 360 308 344C368 333 416 346 444 340V410H84V352Z" fill="#EFF6FF" stroke="#0F172A" stroke-width="6" stroke-linejoin="round"/>
+                    <path d="M106 372C168 360 244 376 320 362C366 354 404 362 428 358" stroke="#0052B4" stroke-width="4" stroke-linecap="round"/>
 
-                    <rect x="92" y="135" width="60" height="22" rx="6" fill="#FFF7ED" stroke="#FF6B00" stroke-width="2.5"/>
-                    <text x="122" y="150" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="900" letter-spacing="0.4">0319–23</text>
+                    <!-- 底部純手繪筆觸與藍橘色塊裝飾 -->
+                    <line x1="124" y1="432" x2="292" y2="432" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="124" y1="450" x2="238" y2="450" stroke="#FF6B00" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="322" y="422" width="110" height="28" rx="10" fill="#EFF6FF" stroke="#0052B4" stroke-width="3.8"/>
+                    <circle cx="348" cy="436" r="5" fill="#0052B4"/>
+                    <circle cx="377" cy="436" r="5" fill="#FF6B00"/>
+                    <circle cx="406" cy="436" r="5" fill="#0F172A"/>
                 </svg>
             `.trim();
+        }
+
+        function buildCustomJournalIconSvgDataUrl() {
+            const svgMarkup = buildLiteraryHanddrawnIconSvgMarkup();
             return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
+        }
+
+        function setIconPreviewScale(mode) {
+            const previewImg = document.getElementById('pwa-icon-preview-img');
+            const homeBtn = document.getElementById('icon-zoom-home-btn');
+            const detailBtn = document.getElementById('icon-zoom-detail-btn');
+            if (!previewImg) return;
+
+            const isZoom = mode === 'zoom';
+            previewImg.className = isZoom
+                ? 'w-28 h-28 rounded-3xl border-2 border-[#0F172A] shadow-[3px_3px_0px_#0F172A] shrink-0 bg-[#FFFDF9] object-cover transition-all duration-200'
+                : 'w-14 h-14 rounded-2xl border-2 border-[#0F172A] shadow-[2px_2px_0px_#0F172A] shrink-0 bg-[#FFFDF9] object-cover transition-all duration-200';
+
+            if (homeBtn) {
+                homeBtn.className = !isZoom
+                    ? 'sketch-btn bg-[#1D4ED8] text-white px-2 py-0.5 text-[0.7rem] font-black min-h-[28px]'
+                    : 'sketch-btn bg-white text-[#0F172A] px-2 py-0.5 text-[0.7rem] font-bold min-h-[28px]';
+            }
+            if (detailBtn) {
+                detailBtn.className = isZoom
+                    ? 'sketch-btn bg-[#F97316] text-white px-2 py-0.5 text-[0.7rem] font-black min-h-[28px]'
+                    : 'sketch-btn bg-white text-[#0F172A] px-2 py-0.5 text-[0.7rem] font-bold min-h-[28px]';
+            }
+        }
+
+        function downloadJournalIconSvg() {
+            try {
+                const svgMarkup = buildLiteraryHanddrawnIconSvgMarkup();
+                const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'tokyo-journal-icon-literary.svg';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('已下載文青手繪圖示 SVG');
+            } catch (_) {
+                showToast('目前瀏覽器不支援直接下載 SVG');
+            }
+        }
+
+        function downloadJournalIconPng() {
+            try {
+                const dataUrl = buildCustomJournalIconSvgDataUrl();
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 512;
+                    canvas.height = 512;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) return;
+                    ctx.drawImage(img, 0, 0, 512, 512);
+                    canvas.toBlob((blob) => {
+                        if (!blob) return;
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'tokyo-journal-icon-512.png';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                        showToast('已下載文青手繪圖示 PNG');
+                    }, 'image/png');
+                };
+                img.src = dataUrl;
+            } catch (_) {
+                showToast('目前瀏覽器不支援匯出 PNG');
+            }
         }
 
         function registerPwaRuntime() {
@@ -1975,18 +2134,22 @@
                         const frameCls = isOrange ? 'collage-frame-orange' : 'collage-frame-blue';
                         const safeNoteHtml = escapeHtml(item.note || '').replace(/\n/g, '<br>');
                         const mapsUrl = buildGoogleMapsUrl(item, dayObj.hotel);
+                        const isFirst = idx === 0;
+                        const isLast = idx === dayObj.items.length - 1;
 
                         return `
-                            <div class="sketch-box ${frameCls} bg-white px-3 py-2.5 relative space-y-1.5">
+                            <div class="sketch-box ${frameCls} bg-white px-3 py-2.5 relative space-y-1.5" data-stop-id="${escapeHtml(item.id)}">
                                 <div class="flex items-start justify-between gap-1.5">
                                     <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                                         <span class="time-badge ${timeBadgeCls}">${escapeHtml(item.time)}</span>
                                         <span class="text-[0.68rem] font-black px-2 py-0.5 rounded-full border border-[#0F172A] ${tMeta.badgeBg}">${escapeHtml(tMeta.label)}</span>
                                         ${item.duration ? `<span class="text-[0.7rem] font-hand font-bold text-[#475569]">⏱ ${escapeHtml(item.duration)}</span>` : ''}
                                     </div>
-                                    <div class="flex items-center gap-1 shrink-0">
-                                        <button type="button" onclick="openItineraryModal('${escapeHtml(item.id)}')" class="sketch-btn bg-[#FAF8F5] text-[#0F172A] px-2 py-0.5 text-[0.7rem] font-bold min-h-[28px]">編輯</button>
-                                        <button type="button" onclick="deleteItineraryItem('${escapeHtml(item.id)}')" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] px-2 py-0.5 text-[0.7rem] font-bold min-h-[28px]">✕</button>
+                                    <div class="flex items-center gap-1 shrink-0 relative z-10">
+                                        <button type="button" data-action="move-up" data-day="${currentDayIndex}" data-stop-id="${escapeHtml(item.id)}" aria-label="上移此站" title="上移" ${isFirst ? 'disabled' : ''} class="sketch-btn bg-[#FAF8F5] text-[#0F172A] w-8 h-8 min-w-[32px] min-h-[32px] p-0 inline-flex items-center justify-center text-[0.72rem] font-black ${isFirst ? 'opacity-35 cursor-not-allowed' : ''}">↑</button>
+                                        <button type="button" data-action="move-down" data-day="${currentDayIndex}" data-stop-id="${escapeHtml(item.id)}" aria-label="下移此站" title="下移" ${isLast ? 'disabled' : ''} class="sketch-btn bg-[#FAF8F5] text-[#0F172A] w-8 h-8 min-w-[32px] min-h-[32px] p-0 inline-flex items-center justify-center text-[0.72rem] font-black ${isLast ? 'opacity-35 cursor-not-allowed' : ''}">↓</button>
+                                        <button type="button" data-action="edit" data-day="${currentDayIndex}" data-stop-id="${escapeHtml(item.id)}" aria-label="編輯此站" class="sketch-btn bg-[#EFF6FF] text-[#1D4ED8] px-2.5 py-1 text-[0.72rem] font-black min-h-[36px] inline-flex items-center justify-center">編輯</button>
+                                        <button type="button" data-action="delete" data-day="${currentDayIndex}" data-stop-id="${escapeHtml(item.id)}" aria-label="刪除此站" class="sketch-btn bg-[#FFF7ED] text-[#EA580C] w-9 h-9 min-w-[36px] min-h-[36px] p-0 inline-flex items-center justify-center text-[0.76rem] font-black">✕</button>
                                     </div>
                                 </div>
 
@@ -1997,7 +2160,7 @@
                                         ${item.location ? `<div class="text-[0.74rem] font-bold text-[#1D4ED8] leading-snug">📍 ${escapeHtml(item.location)}</div>` : ''}
                                         ${item.transitNote ? `<div class="text-[0.74rem] font-bold text-[#EA580C] leading-snug">🕒 ${escapeHtml(item.transitNote)}</div>` : ''}
                                     </div>
-                                    <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 地圖" title="開啟 Google 地圖" class="sketch-btn bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] w-8 h-8 min-w-[32px] min-h-[32px] p-0 inline-flex items-center justify-center shrink-0 no-underline">
+                                    <a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" aria-label="開啟 Google 地圖" title="開啟 Google 地圖" class="sketch-btn bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] w-8 h-8 min-w-[32px] min-h-[32px] p-0 inline-flex items-center justify-center shrink-0 no-underline relative z-10">
                                         <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M12 21s-6-5.35-6-11a6 6 0 0 1 12 0c0 5.65-6 11-6 11z"/>
                                             <circle cx="12" cy="10" r="2.2"/>
@@ -2039,9 +2202,18 @@
         }
 
         function openBannerTitleModal() {
-            document.getElementById('input-banner-title').value = appState.tripTitle || '';
-            document.getElementById('input-banner-subtitle').value = appState.tripSubtitle || '';
-            document.getElementById('modal-banner-title').classList.add('active');
+            const titleEl = document.getElementById('input-banner-title');
+            const subEl = document.getElementById('input-banner-subtitle');
+            const modalEl = document.getElementById('modal-banner-title');
+            if (!modalEl) return;
+            if (titleEl) titleEl.value = appState.tripTitle || '';
+            if (subEl) subEl.value = appState.tripSubtitle || '';
+            modalEl.removeAttribute('hidden');
+            modalEl.style.display = '';
+            modalEl.classList.add('active');
+            try {
+                if (titleEl && typeof titleEl.focus === 'function') titleEl.focus({ preventScroll: true });
+            } catch (_) {}
         }
 
         function saveBannerTitle() {
@@ -2054,22 +2226,71 @@
             renderAll();
         }
 
-        function openItineraryModal(itemId = '') {
-            const dayObj = appState.days[currentDayIndex];
+        function openItineraryModal(itemId = '', dayIdx = currentDayIndex) {
+            const targetDayIndex = Number.isInteger(Number(dayIdx)) && appState.days[Number(dayIdx)]
+                ? Number(dayIdx)
+                : currentDayIndex;
+            currentDayIndex = targetDayIndex;
+
+            const dayObj = appState.days[targetDayIndex];
             const found = itemId ? dayObj.items.find((x) => x.id === itemId) : null;
+            const modalEl = document.getElementById('modal-itinerary');
+            if (!modalEl) {
+                showToast('找不到行程編輯視窗');
+                return;
+            }
 
-            document.getElementById('itinerary-modal-title').textContent = found ? '✏️ 編輯行程站點' : '＋ 新增行程站點';
-            document.getElementById('itin-edit-id').value = found ? found.id : '';
-            document.getElementById('itin-time').value = found ? found.time : '10:00';
-            document.getElementById('itin-transport').value = found ? found.transport : 'walk';
-            document.getElementById('itin-title').value = found ? found.title : '';
-            document.getElementById('itin-location').value = found ? found.location : '';
-            document.getElementById('itin-duration').value = found ? found.duration : '';
-            document.getElementById('itin-transit-note').value = found ? found.transitNote : '';
-            document.getElementById('itin-map-query').value = found ? (found.mapQuery || '') : '';
-            document.getElementById('itin-note').value = found ? found.note : '';
+            modalEl.removeAttribute('hidden');
+            modalEl.style.display = '';
 
-            document.getElementById('modal-itinerary').classList.add('active');
+            const titleHeading = document.getElementById('itinerary-modal-title');
+            const idInput = document.getElementById('itin-edit-id');
+            const timeInput = document.getElementById('itin-time');
+            const transportInput = document.getElementById('itin-transport');
+            const nameInput = document.getElementById('itin-title');
+            const locInput = document.getElementById('itin-location');
+            const durInput = document.getElementById('itin-duration');
+            const transitInput = document.getElementById('itin-transit-note');
+            const mapInput = document.getElementById('itin-map-query');
+            const noteInput = document.getElementById('itin-note');
+
+            if (titleHeading) titleHeading.textContent = found ? '✏️ 編輯行程站點' : '＋ 新增行程站點';
+            if (idInput) idInput.value = found ? found.id : '';
+            if (timeInput) timeInput.value = found ? (found.time || '') : '10:00';
+            if (transportInput) transportInput.value = found ? (found.transport || 'walk') : 'walk';
+            if (nameInput) nameInput.value = found ? (found.title || '') : '';
+            if (locInput) locInput.value = found ? (found.location || '') : '';
+            if (durInput) durInput.value = found ? (found.duration || '') : '';
+            if (transitInput) transitInput.value = found ? (found.transitNote || '') : '';
+            if (mapInput) mapInput.value = found ? (found.mapQuery || '') : '';
+            if (noteInput) noteInput.value = found ? (found.note || '') : '';
+
+            modalEl.classList.add('active');
+            try {
+                const focusTarget = found ? nameInput : timeInput;
+                if (focusTarget && typeof focusTarget.focus === 'function') {
+                    focusTarget.focus({ preventScroll: true });
+                }
+            } catch (_) {}
+        }
+
+        function moveItineraryItem(itemId, delta, dayIdx = currentDayIndex) {
+            const targetDayIndex = Number.isInteger(Number(dayIdx)) && appState.days[Number(dayIdx)]
+                ? Number(dayIdx)
+                : currentDayIndex;
+            const dayObj = appState.days[targetDayIndex];
+            if (!dayObj || !Array.isArray(dayObj.items)) return;
+
+            const idx = dayObj.items.findIndex((x) => x.id === itemId);
+            if (idx < 0) return;
+            const nextIdx = idx + delta;
+            if (nextIdx < 0 || nextIdx >= dayObj.items.length) return;
+
+            const [moved] = dayObj.items.splice(idx, 1);
+            dayObj.items.splice(nextIdx, 0, moved);
+            currentDayIndex = targetDayIndex;
+            persistState(true, delta < 0 ? '已上移行程站點' : '已下移行程站點');
+            renderItineraryTab();
         }
 
         function saveItineraryItem() {
@@ -2082,7 +2303,9 @@
                 return;
             }
 
+            const existingItem = editId ? dayObj.items.find((x) => x.id === editId) : null;
             const payload = {
+                ...(existingItem || {}),
                 id: editId || `d${currentDayIndex + 1}-${Date.now()}`,
                 time: timeVal,
                 transport: document.getElementById('itin-transport').value,
@@ -2106,9 +2329,14 @@
             renderItineraryTab();
         }
 
-        function deleteItineraryItem(itemId) {
-            const dayObj = appState.days[currentDayIndex];
+        function deleteItineraryItem(itemId, dayIdx = currentDayIndex) {
+            const targetDayIndex = Number.isInteger(Number(dayIdx)) && appState.days[Number(dayIdx)]
+                ? Number(dayIdx)
+                : currentDayIndex;
+            const dayObj = appState.days[targetDayIndex];
+            if (!dayObj) return;
             dayObj.items = dayObj.items.filter((x) => x.id !== itemId);
+            currentDayIndex = targetDayIndex;
             persistState(true, '已刪除該站行程');
             renderItineraryTab();
         }
@@ -2634,7 +2862,9 @@
         // ==========================================
         function closeModal(modalId) {
             const el = document.getElementById(modalId);
-            if (el) el.classList.remove('active');
+            if (!el) return;
+            el.classList.remove('active');
+            el.style.display = '';
         }
 
         function openBackupModal() {
@@ -2700,6 +2930,30 @@
                     switchTab(btn.getAttribute('data-tab'));
                 });
             });
+
+            const timelineEl = document.getElementById('itinerary-timeline');
+            if (timelineEl) {
+                timelineEl.addEventListener('click', (event) => {
+                    const actionBtn = event.target.closest('button[data-action]');
+                    if (!actionBtn || actionBtn.disabled || !timelineEl.contains(actionBtn)) return;
+
+                    event.stopPropagation();
+                    const action = actionBtn.getAttribute('data-action');
+                    const stopId = actionBtn.getAttribute('data-stop-id') || '';
+                    const dayAttr = parseInt(actionBtn.getAttribute('data-day'), 10);
+                    const dayIdx = Number.isInteger(dayAttr) ? dayAttr : currentDayIndex;
+
+                    if (action === 'edit') {
+                        openItineraryModal(stopId, dayIdx);
+                    } else if (action === 'delete') {
+                        deleteItineraryItem(stopId, dayIdx);
+                    } else if (action === 'move-up') {
+                        moveItineraryItem(stopId, -1, dayIdx);
+                    } else if (action === 'move-down') {
+                        moveItineraryItem(stopId, 1, dayIdx);
+                    }
+                });
+            }
 
             await initPersistence();
             switchTab('itinerary');
